@@ -7,6 +7,7 @@
 
 import { initCursor }           from './components/cursor.js';
 import { initParticles }        from './components/particles.js';
+import { initGears }            from './components/gears.js';
 import { initNav }              from './components/nav.js';
 import { initHero }             from './components/hero.js';
 import { initProjectsSection }  from './sections/projects.js';
@@ -82,6 +83,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initCursor();
   initLenis();
   initParticles('ember-canvas');
+  initGears();
   initNav();
   initHero();
 

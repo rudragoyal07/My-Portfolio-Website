@@ -1,0 +1,76 @@
+/* ============================================================
+   GEARS — Mechanical background animation
+   ============================================================ */
+
+.gear-system-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gear-system {
+  position: absolute;
+  color: var(--accent);
+  opacity: 0.15; /* Blueprint aesthetic, sitting in the deep background */
+  width: 600px;
+  height: 600px;
+}
+
+.gear-system--tr {
+  top: -150px;
+  right: -150px;
+}
+
+.gear-system--bl {
+  bottom: -150px;
+  left: -150px;
+}
+
+/* Animations */
+.gear-spin-cw-20s { animation: spin-cw 20s linear infinite; }
+.gear-spin-ccw-20s { animation: spin-ccw 20s linear infinite; }
+
+.gear-spin-cw-15s { animation: spin-cw 15s linear infinite; }
+.gear-spin-ccw-15s { animation: spin-ccw 15s linear infinite; }
+
+.gear-spin-cw-10s { animation: spin-cw 10s linear infinite; }
+.gear-spin-ccw-10s { animation: spin-ccw 10s linear infinite; }
+
+@keyframes spin-cw {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-ccw {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+/* Responsive Scaling */
+@media (max-width: 1024px) {
+  .gear-system {
+    width: 450px;
+    height: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gear-system {
+    width: 350px;
+    height: 350px;
+    opacity: 0.08; /* Fade slightly on mobile so it doesn't crowd text */
+  }
+  .gear-system--tr {
+    top: -100px;
+    right: -100px;
+  }
+  .gear-system--bl {
+    bottom: -100px;
+    left: -100px;
+  }
+}
