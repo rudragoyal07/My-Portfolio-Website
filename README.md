@@ -4,6 +4,14 @@ Welcome to the source code for my personal portfolio! This is a modern, highly i
 
  ---
 
+ ## 🌐 Live Demo
+
+Experience the portfolio live:
+
+**🔗 Website:** https://rudragoyal-portfolio.vercel.app/
+
+---
+
 ## 🎨 Design & Aesthetic
 The portfolio is designed with a premium, "dark mode by default" aesthetic aimed at highlighting technical proficiency. 
 
@@ -57,6 +65,38 @@ When a user clicks a project card, a cinematic modal opens to display the detail
 * **Reduced Motion:** The canvas background and GSAP animations respect the `prefers-reduced-motion` media query.
 * **Semantic HTML:** ARIA labels and roles are utilized throughout to ensure screen reader compatibility.
 * **Asset Optimization:** Minimal blocking scripts; GSAP and Lenis are loaded via CDN with `defer`.
+
+---
+
+## 🚀 Future Improvements
+
+This portfolio is designed with scalability in mind. Planned enhancements include:
+
+* 🔐 Secure admin dashboard for managing portfolio content
+* ☁️ Migration from local `projects.json` to Supabase
+* 📝 Integrated blog section for technical articles and project write-ups
+* 📊 Visitor analytics dashboard
+* 📈 Project view and interaction tracking
+* 🌗 Light/Dark theme switcher
+* 📬 Backend-powered contact form with email notifications
+* 🏆 Dynamic achievements and certifications management
+* 🎥 Support for project videos and image galleries
+* 🔍 Advanced project filtering and search
+* 🏷️ Category and technology-based project organization
+* 📱 Progressive Web App (PWA) support
+* ⚡ Additional performance optimizations and accessibility improvements
+
+---
+
+## 🤝 Contributions
+
+This is a personal portfolio project. Suggestions, feedback, and ideas are always welcome. Feel free to open an Issue or submit a Pull Request if you have recommendations for improvements.
+
+---
+
+## ⭐ Support
+
+If you found this project helpful or inspiring, consider giving it a **⭐ Star** on GitHub. It helps support the project and encourages future development.
 
 ---
 *Designed and built by Rudra Goyal.*
