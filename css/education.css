@@ -1,0 +1,240 @@
+/* ============================================================
+   EDUCATION SECTION
+   ============================================================ */
+
+#education {
+  background: transparent;
+}
+
+.education__carousel-wrapper {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.education__list {
+  display: flex;
+  gap: var(--sp-6);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px;
+}
+
+.education__list::-webkit-scrollbar {
+  display: none;
+}
+
+.education__card {
+  flex: 0 0 100%;
+  width: 100%;
+  padding: var(--sp-10) var(--sp-12);
+  position: relative;
+  overflow: hidden;
+  border: none; /* Override .glass-card border */
+}
+
+/* Animated gradient border */
+.education__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent), transparent 40%, var(--cyan) 80%, var(--accent));
+  background-size: 200% 200%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  animation: borderFlow 4s linear infinite;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@keyframes borderFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glow top-right */
+.education__card::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 180, 255, 0.12), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ── Card Header ──────────────────────────────────────────── */
+.education__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  margin-bottom: var(--sp-8);
+}
+
+.education__logo-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.education__info {
+  flex: 1;
+}
+
+.education__school {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin-bottom: var(--sp-2);
+}
+
+.education__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.education__meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.education__meta-item svg {
+  width: 13px;
+  height: 13px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.education__year-badge {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 180, 255, 0.08);
+  color: var(--accent);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+/* ── Divider ──────────────────────────────────────────────── */
+.education__divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+  margin-bottom: var(--sp-8);
+}
+
+/* ── Courses ──────────────────────────────────────────────── */
+.education__courses-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-4);
+}
+
+/* ── Carousel Arrows ───────────────────────────────────── */
+.education__nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--border-mid);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--trans-med);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.education__nav-btn:hover {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.education__nav-btn:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.education__nav-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.prev-btn { left: -22px; }
+.next-btn { right: -22px; }
+
+@media (max-width: 860px) {
+  .prev-btn { left: 4px; }
+  .next-btn { right: 4px; }
+}
+
+.education__courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .education__card {
+    padding: var(--sp-8) var(--sp-6);
+  }
+
+  .education__header {
+    flex-direction: column;
+  }
+
+  .education__year-badge {
+    align-self: flex-start;
+  }
+}

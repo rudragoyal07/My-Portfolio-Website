@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "projects": [
+    {
+      "id": "example-project-1",
+      "title": "My First Project",
+      "shortDescription": "A brief one-line description of what this project does and the problem it solves.",
+      "description": "Detailed description of the project. Explain what you built, why you built it, the architecture decisions, and what makes it interesting.",
+      "problemStatement": "What problem does this project solve? Who is it for?",
+      "targetUsers": ["Students", "Developers"],
+      "technologies": ["Python", "React", "MongoDB", "Flask"],
+      "features": [
+        "Feature 1 — describe what it does in detail",
+        "Feature 2 — another key feature that improves user experience",
+        "Feature 3 — third key capability highlighting technical depth"
+      ],
+      "challenges": [
+        "Integrating the third-party API with strict rate limits.",
+        "Optimizing database queries to reduce load time."
+      ],
+      "learnings": "What did you learn building this?",
+      "futureImprovements": [
+        "Implement WebSocket",
+        "Add mobile support",
+        "Improve caching"
+      ],
+      "links": {
+        "github": "https://github.com/rudragoyal07/project-name",
+        "live": null,
+        "demo": null
+      },
+      "media": {
+        "thumbnail": "./images/project-placeholder.jpg",
+        "screenshots": [],
+        "video": null
+      },
+      "timeline": "Jan 2025 - Mar 2025",
+      "status": "completed",
+      "completedAt": "2025-03",
+      "featured": true,
+      "category": "fullstack"
+    }
+  ]
+}

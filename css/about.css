@@ -1,0 +1,218 @@
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+
+#about {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--sp-16);
+  align-items: center;
+}
+
+/* ── Left column: visual block ──────────────────────────── */
+.about__visual {
+  position: relative;
+}
+
+.about__image-frame {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  max-height: 560px;
+}
+
+.about__image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* 
+     Tweak the percentage below to shift the photo UP or DOWN.
+     0% = top, 50% = center, 100% = bottom. 
+  */
+  object-position: center 25%;
+  filter: grayscale(20%) contrast(1.05);
+  transition: filter var(--trans-slow);
+}
+
+.about__image-frame:hover img {
+  filter: grayscale(0%) contrast(1.1);
+}
+
+/* Electric border glow on image */
+.about__image-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--accent), transparent 60%, var(--cyan));
+  z-index: -1;
+  opacity: 0.4;
+  transition: opacity var(--trans-med);
+}
+
+.about__image-frame:hover::before {
+  opacity: 0.7;
+}
+
+/* Floating badge */
+.about__badge {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 30px var(--accent-glow);
+}
+
+.about__badge-number {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.about__badge-label {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ── Right column: text content ─────────────────────────── */
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+.about__label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.about__label::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.about__heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.about__heading em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.about__bio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.about__bio p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.about__bio p strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Highlights/interests row */
+.about__interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+/* Stats row */
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.about__stat-value {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.about__stat-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-12);
+  }
+
+  .about__visual {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .about__badge {
+    right: 0;
+    bottom: -10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

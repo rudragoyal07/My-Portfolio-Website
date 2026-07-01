@@ -1,0 +1,273 @@
+/* ============================================================
+   PROJECTS SECTION
+   ============================================================ */
+
+#projects {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+/* ── Carousel Wrapper ────────────────────────────────────── */
+.projects__carousel-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Grid/List (Carousel Track) ──────────────────────────── */
+.projects__grid {
+  display: flex;
+  gap: var(--sp-6);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox */
+  padding-bottom: var(--sp-4);
+  scroll-behavior: smooth;
+}
+
+.projects__grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Project Card ─────────────────────────────────────────── */
+.project-card {
+  flex: 0 0 400px;
+  scroll-snap-align: start;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--trans-med), box-shadow var(--trans-med), transform 0.1s;
+  cursor: none;
+  transform-style: preserve-3d;
+}
+
+.project-card:hover {
+  border-color: var(--border-mid);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.5), 0 0 40px var(--accent-glow);
+}
+
+/* ── Card Thumbnail ──────────────────────────────────────── */
+.project-card__thumb {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+}
+
+.project-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out), filter 0.4s;
+  filter: grayscale(20%) brightness(0.85);
+}
+
+.project-card:hover .project-card__thumb img {
+  transform: scale(1.06);
+  filter: grayscale(0%) brightness(1);
+}
+
+/* Overlay on thumbnail */
+.project-card__thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(13, 21, 37, 0.9) 100%);
+}
+
+/* Floating links on hover */
+.project-card__links {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-4);
+  display: flex;
+  gap: var(--sp-2);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity var(--trans-med), transform var(--trans-med);
+}
+
+.project-card:hover .project-card__links {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card__link-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: rgba(2, 4, 10, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: var(--trans-fast);
+}
+
+.project-card__link-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-primary);
+}
+
+.project-card__link-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ── Card Body ───────────────────────────────────────────── */
+.project-card__body {
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.project-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+  transition: color var(--trans-fast);
+}
+
+.project-card:hover .project-card__title {
+  color: var(--accent);
+}
+
+.project-card__desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.project-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: var(--sp-2);
+}
+
+.project-card__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.project-card__status--completed .project-card__status-dot { background: var(--success); }
+.project-card__status--completed { color: var(--success); }
+.project-card__status--progress .project-card__status-dot { background: var(--warning); }
+.project-card__status--progress { color: var(--warning); }
+
+/* ── No Projects Placeholder ─────────────────────────────── */
+.projects__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--sp-24) var(--sp-8);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.projects__empty-icon {
+  font-size: 3rem;
+  margin-bottom: var(--sp-4);
+  opacity: 0.4;
+}
+
+.projects__empty h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--sp-3);
+}
+
+.projects__empty p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.projects__empty code {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  background: rgba(0, 180, 255, 0.06);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* ── View More Button ────────────────────────────────────── */
+.projects__footer {
+  text-align: center;
+  margin-top: var(--sp-12);
+}
+
+/* ── Navigation Arrows ────────────────────────────────────── */
+.projects__nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(2, 4, 10, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  z-index: 10;
+  transition: all var(--trans-fast);
+}
+
+.projects__nav-btn:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-primary);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.projects__nav-btn:disabled {
+  opacity: 0.3;
+}
+
+.projects__nav-btn.prev-btn { left: -22px; }
+.projects__nav-btn.next-btn { right: -22px; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .project-card {
+    flex: 0 0 calc(50% - (var(--sp-6) / 2));
+  }
+}
+
+@media (max-width: 600px) {
+  .project-card {
+    flex: 0 0 100%;
+  }
+  .projects__nav-btn {
+    display: none;
+  }
+}

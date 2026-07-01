@@ -1,0 +1,95 @@
+/* ============================================================
+   SKILLS SECTION
+   ============================================================ */
+
+#skills {
+  background: transparent;
+}
+
+/* ── Skills Layout ───────────────────────────────────────── */
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-6);
+}
+
+/* ── Skill Category Card ──────────────────────────────────── */
+.skill-category {
+  padding: var(--sp-8);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle accent glow on top-left */
+.skill-category::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Category Header ─────────────────────────────────────── */
+.skill-category__header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+
+.skill-category__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--accent-glow);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.skill-category__icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.skill-category__title {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ── Tags Row ────────────────────────────────────────────── */
+.skill-category__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* ── Soft Skills ─────────────────────────────────────────── */
+.skill-category--soft .tag {
+  background: rgba(0, 255, 136, 0.06);
+  color: rgba(0, 255, 136, 0.8);
+  border-color: rgba(0, 255, 136, 0.12);
+}
+
+.skill-category--soft .tag:hover {
+  background: rgba(0, 255, 136, 0.12);
+  border-color: var(--success);
+  box-shadow: 0 4px 16px rgba(0, 255, 136, 0.15);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+}
