@@ -8,7 +8,7 @@ Welcome to the source code for my personal portfolio! This is a modern, highly i
 
 Experience the portfolio live:
 
-**🔗 Website:** https://rudragoyal-portfolio.vercel.app/
+**🔗 Website:** https://rudragoyal.netlify.app/
 
 ---
 
