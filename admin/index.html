@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: blob:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+  <title>Project dashboard · Rudra Goyal</title>
+  <link rel="stylesheet" href="./admin.css">
+  <script type="module" src="./admin.js"></script>
+</head>
+<body>
+  <header><a href="../#projects" class="brand">Rudra Goyal <span>/ Portfolio</span></a><button id="logout" hidden>Sign out</button></header>
+  <main>
+    <section id="login" class="login panel">
+      <p class="overline">Portfolio admin</p>
+      <h1>Project dashboard</h1>
+      <p>Sign in as <strong>rudragoyal07</strong> to manage the projects on your portfolio.</p>
+      <form id="login-form">
+        <label>GitHub access token<input name="token" type="password" required autocomplete="off" spellcheck="false"></label>
+        <button class="primary">Open dashboard</button>
+      </form>
+      <details><summary>Set up access</summary>
+        <p>Create a fine-grained token for <strong>My-Portfolio-Website</strong> with <strong>Contents · Read and write</strong>. The dashboard keeps it in memory until you refresh or sign out.</p>
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a token on GitHub ↗</a>
+      </details>
+    </section>
+    <p role="status" id="message" aria-live="polite"></p>
+    <section id="workspace" hidden>
+      <div class="section-head"><div><p class="overline">Portfolio admin</p><h1>Projects</h1></div><button id="new" class="primary">+ Add project</button></div>
+      <div class="columns">
+        <aside class="panel"><h2>Project list</h2><nav id="list" aria-label="Choose a project"></nav></aside>
+        <form id="editor" class="panel">
+          <h2 id="editor-title">Edit project</h2>
+          <fieldset><legend>Project card</legend>
+            <label>Title<input name="title" required maxlength="100"></label>
+            <label>Category<input name="category" placeholder="e.g. Computer vision"></label>
+            <label class="wide">Card summary<textarea name="shortDescription" rows="2" required maxlength="320"></textarea></label>
+            <label>Status<select name="status"></select></label>
+            <label>Timeline<input name="timeline" placeholder="e.g. Dec 2026 – present"></label>
+            <label class="wide">Technologies, separated by commas<input name="technologies"></label>
+            <label class="check wide"><input name="featured" type="checkbox"> Feature this project</label>
+          </fieldset>
+          <fieldset><legend>Cover image</legend>
+            <label class="wide upload">Upload a cover from your device
+              <input type="file" name="coverFile" accept="image/jpeg,image/png,image/webp" aria-describedby="cover-help">
+              <span id="cover-help" class="hint">Choose a JPG, PNG or WebP. Saving adds the image to your portfolio repository.</span>
+            </label>
+            <div class="wide"><button type="button" id="clear-file" hidden>Discard selected file</button></div>
+            <label class="wide">Or use an image URL or portfolio path<input name="thumbnail" placeholder="https://… or ./images/projects/cover.webp"></label>
+            <label class="wide">Image description<input name="alt" required placeholder="What does the image show?"></label>
+            <img id="preview" class="wide" alt="Cover preview" hidden>
+          </fieldset>
+          <fieldset><legend>Project details</legend>
+            <label class="wide">Overview<textarea name="description" rows="4"></textarea></label>
+            <label class="wide">Features · one per line<textarea name="features" rows="3"></textarea></label>
+            <label>Challenges · one per line<textarea name="challenges" rows="3"></textarea></label>
+            <label>Future improvements · one per line<textarea name="futureImprovements" rows="3"></textarea></label>
+          </fieldset>
+          <fieldset><legend>Links</legend>
+            <label>GitHub URL<input name="github" type="url"></label>
+            <label>Live site URL<input name="live" type="url"></label>
+            <label>Demo or related URL<input name="demo" type="url"></label>
+            <label>Related link label<input name="demoLabel" placeholder="View demo"></label>
+          </fieldset>
+          <div class="actions"><button type="submit" class="primary">Save project</button><button type="button" id="delete">Delete project</button></div>
+          <p class="hint">Save commits your details and any uploaded cover to My-Portfolio-Website on GitHub. Netlify publishes the updated portfolio after deployment.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

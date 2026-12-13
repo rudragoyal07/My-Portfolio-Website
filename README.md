@@ -56,8 +56,13 @@ This project is deliberately built without heavy frameworks to ensure maximum pe
 ---
 
 ## 📝 Managing Content
-The **Projects** section is dynamically rendered. To add or modify projects, simply edit the `data/projects.json` file. 
-When a user clicks a project card, a cinematic modal opens to display the detailed `timeline`, `features`, and `challenges` defined in the JSON file.
+Open `/admin/` on the portfolio to add, edit, feature or remove projects. Sign in with a fine-grained GitHub personal access token owned by **rudragoyal07**, scoped to **My-Portfolio-Website** with **Contents → Read and write**. The editor sends the token directly to GitHub and holds it in memory for the current tab. Refreshing or signing out clears it.
+
+Select a project or choose **Add project**. Each entry has a title, summary, cover image and image description. Optional fields include status, category, timeline, technologies, links and case-study notes. Choose a JPG, PNG or WebP directly from your device and check the preview. You can also enter an existing image URL or portfolio path. To remove an entry, select **Delete project** and confirm.
+
+**Save project** adds the cover under `images/projects/uploads/` and updates `data/projects.json` in one commit to `main`. Uploaded images are resized to a maximum of 1800 pixels on the longest side and stored by content hash. Text-only changes reuse the existing image. Choose **View commit** in the confirmation to inspect the exact files on GitHub. With Netlify connected to that production branch, the public cards and detail views update after the deploy succeeds. GitHub rejects a save when another editor has already advanced the branch. Copy the draft and reload the dashboard to reconcile it. The same dashboard targets GitHub when opened on localhost.
+
+The initial covers include screenshots of ResourceX AI, MIESS and Paint Tool, a crop of the Liquid-Red mesh from Rudra’s public profile artwork, and an illustration using NASA’s Eileen Collins portrait from scikit-image. HOMA uses an illustrative interior photograph from [Unsplash](https://images.unsplash.com/photo-1600210492486-724fe5c67fb0).
 
 ---
 
@@ -72,7 +77,6 @@ When a user clicks a project card, a cinematic modal opens to display the detail
 
 This portfolio is designed with scalability in mind. Planned enhancements include:
 
-* 🔐 Secure admin dashboard for managing portfolio content
 * ☁️ Migration from local `projects.json` to Supabase
 * 📝 Integrated blog section for technical articles and project write-ups
 * 📊 Visitor analytics dashboard
