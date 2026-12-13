@@ -174,7 +174,7 @@ export function initCounters() {
     const suffix = counter.getAttribute('data-suffix') || '';
 
     if (typeof gsap !== 'undefined') {
-      gsap.fromTo({ val: 0 },
+      gsap.to({ val: 0 },
         { val: target, duration: 2, ease: 'power2.out',
           onUpdate: function() {
             counter.textContent = Math.round(this.targets()[0].val) + suffix;
