@@ -1,95 +1,31 @@
-/**
- * UI COMPONENT — projectCard.js
- *
- * Generates the HTML for a single project card.
- * This component is completely data-source agnostic.
- * It receives a plain project object and returns HTML string.
- */
+import { escapeText, projectImage, projectLink, statusLabels, tags } from './projectContent.js';
 
-/**
- * Create a project card HTML string.
- * @param {Object} project - Project data object matching projects.json schema
- * @returns {string} HTML string for the project card
- */
 export function createProjectCard(project) {
-  const {
-    title = 'Untitled Project',
-    shortDescription = '',
-    technologies = [],
-    links = {},
-    media = {},
-    status = 'completed',
-    featured = false,
-  } = project;
-
-  const statusClass = status === 'completed' ? 'completed' : 'progress';
-  const statusLabel = status === 'completed' ? 'Completed' : 'In Progress';
-
-  const githubBtn = links.github
-    ? `<a href="${links.github}" target="_blank" rel="noopener noreferrer"
-          class="project-card__link-btn" aria-label="View on GitHub"
-          data-cursor-hover>
-         ${iconGithub()}
-       </a>`
-    : '';
-
-  const liveBtn = links.live
-    ? `<a href="${links.live}" target="_blank" rel="noopener noreferrer"
-          class="project-card__link-btn" aria-label="View Live Demo"
-          data-cursor-hover>
-         ${iconExternal()}
-       </a>`
-    : '';
-
-  const thumbnail = media.thumbnail
-    ? `<img src="${media.thumbnail}" alt="${title} preview" loading="lazy">`
-    : `<div class="project-card__thumb-placeholder" aria-hidden="true">
-         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-           <rect x="3" y="3" width="18" height="18" rx="3"/>
-           <path d="M3 9h18M9 21V9"/>
-         </svg>
-       </div>`;
-
-  const tags = technologies.slice(0, 4).map(tech =>
-    `<span class="tag" role="listitem">${tech}</span>`
-  ).join('');
-
-  const moreTags = technologies.length > 4
-    ? `<span class="tag" style="background:rgba(0,0,0,0.3)">+${technologies.length - 4}</span>`
-    : '';
-
-  return `
-    <article class="project-card glass-card reveal"
-             role="button"
-             tabindex="0"
-             data-project-id="${project.id}"
-             data-cursor-hover
-             aria-label="View details for ${title}">
-      <div class="project-card__thumb">
-        ${thumbnail}
-        <div class="project-card__thumb-overlay" aria-hidden="true"></div>
-        <div class="project-card__links" aria-label="Project links">
-          ${githubBtn}
-          ${liveBtn}
-        </div>
-        ${featured ? '<span class="project-card__featured-badge" aria-label="Featured project">★</span>' : ''}
+  const { title, category, shortDescription, links = {}, technologies = [], status } = project;
+  const more = technologies.length - 4;
+  const statusLabel = statusLabels[status] ?? 'In progress';
+  const link = (url, label, icon) => projectLink(url, label, 'project-card__link-btn', icon);
+  return `<article role="listitem" class="project-card glass-card" data-project-id="${escapeText(project.id)}">
+    <div class="project-card__thumb">
+      ${projectImage(project, true)}
+      ${project.featured ? '<span class="project-card__featured-badge">★ Featured</span>' : ''}
+      <div class="project-card__links">
+        ${link(links.github, title + ' on GitHub', iconGithub())}
+        ${link(links.live, 'Visit ' + title, iconExternal())}
       </div>
-      <div class="project-card__body">
-        <h3 class="project-card__title">${title}</h3>
-        <p class="project-card__desc">${shortDescription}</p>
-        <div class="project-card__tags" role="list" aria-label="Technologies used">
-          ${tags}${moreTags}
-        </div>
-        <div class="project-card__status project-card__status--${statusClass}">
-          <span class="project-card__status-dot" aria-hidden="true"></span>
-          <span>${statusLabel}</span>
-        </div>
+    </div>
+    <div class="project-card__body">
+      <span class="project-card__category">${escapeText(category)}</span>
+      <h3 class="project-card__title"><button type="button" class="project-card__open" aria-haspopup="dialog">${escapeText(title)}</button></h3>
+      <p class="project-card__desc">${escapeText(shortDescription)}</p>
+      <div class="project-card__tags">${tags(technologies.slice(0, 4))}${more > 0 ? '<span class="tag">+' + more + '</span>' : ''}</div>
+      <div class="project-card__foot">
+        <span class="project-card__status project-card__status--${status === 'in-progress' ? 'progress' : 'completed'}"><span class="project-card__status-dot"></span>${escapeText(statusLabel)}</span>
+        <span class="project-card__read" aria-hidden="true">View project ↗</span>
       </div>
-    </article>
-  `;
+    </div>
+  </article>`;
 }
-
-/* ── Icon Helpers ─────────────────────────────────────────── */
 
 function iconGithub() {
   return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

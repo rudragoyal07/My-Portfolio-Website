@@ -11,6 +11,7 @@
 
 import { getProjects } from '../data/projectsRepository.js';
 import { createProjectCard } from '../ui/projectCard.js';
+import { openModal, initModalListeners } from '../ui/projectModal.js';
 
 const GRID_ID = 'projects-grid';
 let cachedProjects = []; // Store projects for modal access
@@ -27,8 +28,10 @@ export async function initProjectsSection() {
 
   cachedProjects = await getProjects();
 
+  grid.setAttribute('aria-busy', 'false');
   if (cachedProjects.length === 0) {
     grid.innerHTML = renderEmptyState();
+    initCarousel();
     return;
   }
 
@@ -37,18 +40,9 @@ export async function initProjectsSection() {
 
   // Apply interactions
   grid.querySelectorAll('.project-card').forEach(card => {
-    applyTiltEffect(card);
-    
-    // Modal click listener
-    card.addEventListener('click', (e) => {
-      // Don't open modal if they clicked a link/button inside the card
-      if (e.target.closest('a') || e.target.closest('button')) return;
-      
-      const projectId = card.getAttribute('data-project-id');
-      const project = cachedProjects.find(p => p.id === projectId);
-      if (project) {
-        openModal(project);
-      }
+    if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) applyTiltEffect(card);
+    card.querySelector('.project-card__open').addEventListener('click', () => {
+      openModal(cachedProjects.find(project => project.id === card.dataset.projectId));
     });
   });
 
@@ -98,67 +92,7 @@ function initCarousel() {
   window.addEventListener('resize', updateButtons, { passive: true });
 }
 
-/* ── Modal Logic ─────────────────────────────────────────── */
-
-function initModalListeners() {
-  const modal = document.getElementById('project-modal');
-  const closeBtn = document.getElementById('modal-close');
-  const backdrop = document.getElementById('modal-backdrop');
-
-  if (!modal || !closeBtn || !backdrop) return;
-
-  const closeModal = () => {
-    modal.classList.remove('is-open');
-    document.body.style.overflow = ''; // Restore scroll
-  };
-
-  closeBtn.addEventListener('click', closeModal);
-  backdrop.addEventListener('click', closeModal);
-  
-  // Escape key support
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-      closeModal();
-    }
-  });
-}
-
-function openModal(project) {
-  const modal = document.getElementById('project-modal');
-  const title = document.getElementById('modal-title');
-  const timeline = document.getElementById('modal-timeline');
-  const featuresList = document.getElementById('modal-features');
-  const challengesList = document.getElementById('modal-challenges');
-  const futureList = document.getElementById('modal-future');
-
-  if (!modal) return;
-
-  // Populate data
-  title.textContent = project.title || 'Project Details';
-  
-  timeline.textContent = project.timeline || 'Duration not specified';
-  
-  const features = project.features || [];
-  featuresList.innerHTML = features.length 
-    ? features.map(f => `<li>${f}</li>`).join('')
-    : '<li>No specific features listed.</li>';
-    
-  const challenges = project.challenges || [];
-  challengesList.innerHTML = challenges.length 
-    ? challenges.map(c => `<li>${c}</li>`).join('')
-    : '<li>No major challenges faced.</li>';
-    
-  const future = project.futureImprovements || [];
-  futureList.innerHTML = future.length 
-    ? future.map(f => `<li>${f}</li>`).join('')
-    : '<li>No future improvements planned.</li>';
-
-  // Open modal and prevent body scrolling
-  modal.classList.add('is-open');
-  document.body.style.overflow = 'hidden';
-}
-
-/* ── 3D Tilt Effect ──────────────────────────────────────── */
+/* ── Card tilt ─────────────────────────────────────────── */
 
 function applyTiltEffect(card) {
   const MAX_ROTATE = 8; // max degrees of tilt
@@ -207,7 +141,6 @@ function renderEmptyState() {
     <div class="projects__empty">
       <div class="projects__empty-icon" aria-hidden="true">📁</div>
       <h3>No projects yet</h3>
-      <p>Add your projects to <code>data/projects.json</code> and they'll appear here automatically.</p>
     </div>
   `;
 }

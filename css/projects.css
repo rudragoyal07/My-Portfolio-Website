@@ -38,7 +38,9 @@
   overflow: hidden;
   transition: border-color var(--trans-med), box-shadow var(--trans-med), transform 0.1s;
   cursor: none;
-  transform-style: preserve-3d;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
 }
 
 .project-card:hover {
@@ -48,10 +50,10 @@
 
 /* ── Card Thumbnail ──────────────────────────────────────── */
 .project-card__thumb {
-  position: relative;
+  flex: none;
   aspect-ratio: 16/10;
   overflow: hidden;
-  background: var(--bg-tertiary);
+  background: linear-gradient(135deg,#102b40,#141a32);
 }
 
 .project-card__thumb img {
@@ -59,7 +61,7 @@
   height: 100%;
   object-fit: cover;
   transition: transform 0.6s var(--ease-out), filter 0.4s;
-  filter: grayscale(20%) brightness(0.85);
+
 }
 
 .project-card:hover .project-card__thumb img {
@@ -67,28 +69,13 @@
   filter: grayscale(0%) brightness(1);
 }
 
-/* Overlay on thumbnail */
-.project-card__thumb-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 40%, rgba(13, 21, 37, 0.9) 100%);
-}
-
-/* Floating links on hover */
 .project-card__links {
   position: absolute;
   top: var(--sp-4);
   right: var(--sp-4);
   display: flex;
   gap: var(--sp-2);
-  opacity: 0;
-  transform: translateY(-8px);
-  transition: opacity var(--trans-med), transform var(--trans-med);
-}
-
-.project-card:hover .project-card__links {
-  opacity: 1;
-  transform: translateY(0);
+  z-index: 2;
 }
 
 .project-card__link-btn {
@@ -118,6 +105,7 @@
 
 /* ── Card Body ───────────────────────────────────────────── */
 .project-card__body {
+  flex: 1;
   padding: var(--sp-6);
   display: flex;
   flex-direction: column;
@@ -126,7 +114,7 @@
 
 .project-card__title {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.25;
@@ -164,7 +152,6 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-top: var(--sp-2);
 }
 
 .project-card__status-dot {
@@ -271,3 +258,12 @@
     display: none;
   }
 }
+
+/* The title button opens the card. Links sit above its hit area. */
+.project-card__open { font: inherit; color: inherit; text-align: left; }
+.project-card__open::after { content: ''; position: absolute; inset: 0; }
+.project-card:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+.project-card__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-mid); }
+.project-card__read { font: 500 .75rem var(--font-display); color: #cbe6f6; }
+.project-card__tags:empty { display: none; }
+.project-card .project-card__featured-badge { background: #251e0aeb; }

@@ -2,43 +2,190 @@
   "version": "1.0",
   "projects": [
     {
-      "id": "example-project-1",
-      "title": "My First Project",
-      "shortDescription": "A brief one-line description of what this project does and the problem it solves.",
-      "description": "Detailed description of the project. Explain what you built, why you built it, the architecture decisions, and what makes it interesting.",
-      "problemStatement": "What problem does this project solve? Who is it for?",
-      "targetUsers": ["Students", "Developers"],
-      "technologies": ["Python", "React", "MongoDB", "Flask"],
-      "features": [
-        "Feature 1 — describe what it does in detail",
-        "Feature 2 — another key feature that improves user experience",
-        "Feature 3 — third key capability highlighting technical depth"
+      "id": "resourcex",
+      "title": "ResourceX AI",
+      "category": "Emergency logistics",
+      "shortDescription": "A map that connects surplus medical supplies with nearby facilities reporting shortages.",
+      "description": "Hospitals, clinics and NGOs can list supplies and requests, follow a suggested match and watch a simulated delivery route. I worked on the idea, architecture, user flows and interface design, then deployed and documented our three-person hackathon prototype.",
+      "technologies": [
+        "Next.js",
+        "React",
+        "Leaflet",
+        "Tailwind CSS",
+        "Framer Motion"
       ],
-      "challenges": [
-        "Integrating the third-party API with strict rate limits.",
-        "Optimizing database queries to reduce load time."
-      ],
-      "learnings": "What did you learn building this?",
-      "futureImprovements": [
-        "Implement WebSocket",
-        "Add mobile support",
-        "Improve caching"
-      ],
+      "timeline": "Jun 2026",
+      "status": "prototype",
+      "featured": true,
       "links": {
-        "github": "https://github.com/rudragoyal07/project-name",
-        "live": null,
-        "demo": null
+        "github": "https://github.com/rudragoyal07/ResourceX-AI",
+        "live": "https://resourcexai.netlify.app/"
       },
       "media": {
-        "thumbnail": "./images/project-placeholder.jpg",
-        "screenshots": [],
-        "video": null
+        "thumbnail": "./images/projects/resourcex.webp",
+        "alt": "ResourceX AI’s live relief coordination landing page"
       },
-      "timeline": "Jan 2025 - Mar 2025",
+      "features": [
+        "Map facilities and trace transfers between supply and demand points.",
+        "Match a resource request with available stock and track handovers."
+      ],
+      "challenges": [
+        "Making surpluses and shortages visible across separate organizations."
+      ],
+      "futureImprovements": []
+    },
+    {
+      "id": "liquid-red",
+      "title": "Liquid-Red",
+      "category": "3D graphics",
+      "shortDescription": "Triangle meshes for a Python renderer that can draw to an SDL2 window or an ASCII terminal.",
+      "description": "My contribution to this open-source engine was its mesh class. It checks triangle geometry, caches face normals for lighting and generates primitives that scenes can reuse. The sphere pictured here comes from that mesh generator.",
+      "technologies": [
+        "Python",
+        "NumPy",
+        "SDL2"
+      ],
+      "timeline": "Dec 2026",
+      "status": "contribution",
+      "featured": false,
+      "links": {
+        "github": "https://github.com/rudragoyal07/Liquid-Red",
+        "live": null,
+        "demoLabel": "Mesh contribution",
+        "demo": "https://github.com/Ibrahim2750mi/Liquid-Red/pull/45"
+      },
+      "media": {
+        "thumbnail": "./images/projects/liquid-red.webp",
+        "alt": "A shaded Liquid-Red sphere built from 612 triangles"
+      },
+      "features": [
+        "Generate boxes, planes, cylinders, cones and spheres.",
+        "Share indexed triangle geometry across the rendering pipeline."
+      ],
+      "challenges": [
+        "Checking mesh geometry and avoiding repeated face-normal calculations."
+      ],
+      "futureImprovements": [
+        "Build a game with the engine."
+      ]
+    },
+    {
+      "id": "miess",
+      "title": "MIESS Website",
+      "category": "Interactive web design",
+      "shortDescription": "Five robotic arms assemble the initials of IIT Roorkee’s engineering society.",
+      "description": "Each gripper carries one letter into position. Inverse kinematics determines the elbow angles as the arms reach, release the letters and retract. The assembled wordmark leads into the society’s events, team and gallery.",
+      "technologies": [
+        "JavaScript",
+        "SVG",
+        "HTML",
+        "CSS"
+      ],
+      "timeline": "Sep 2026",
       "status": "completed",
-      "completedAt": "2025-03",
-      "featured": true,
-      "category": "fullstack"
+      "featured": false,
+      "links": {
+        "github": "https://github.com/rudragoyal07/Website-for-MIESS",
+        "live": "https://miessiitr.netlify.app/"
+      },
+      "media": {
+        "thumbnail": "./images/projects/miess.webp",
+        "alt": "The MIESS website’s mechanical assembly landing page"
+      },
+      "features": [
+        "Replay or skip the assembly sequence, with reduced-motion support.",
+        "Browse society events and open gallery photos in a keyboard-accessible viewer."
+      ],
+      "challenges": [
+        "Keeping arm segments rigid and the letters upright throughout the assembly."
+      ],
+      "futureImprovements": []
+    },
+    {
+      "id": "deepfake",
+      "title": "Deepfake Detector",
+      "category": "Computer vision",
+      "shortDescription": "A video preprocessing pipeline that samples frames and saves timestamped face crops.",
+      "description": "The first stage of my detector takes a video, samples one frame per second and locates faces with MediaPipe. Those crops are the inputs for the planned real-versus-manipulated classifier.",
+      "technologies": [
+        "Python",
+        "OpenCV",
+        "MediaPipe"
+      ],
+      "timeline": "Dec 2026",
+      "status": "in-progress",
+      "featured": false,
+      "links": {
+        "github": "https://github.com/rudragoyal07/Deepfake-Detector-TL/tree/feature/25119045-RudraGoyal",
+        "live": null
+      },
+      "media": {
+        "thumbnail": "./images/projects/deepfake.webp",
+        "alt": "Illustration of a source frame and face crop using NASA’s Eileen Collins portrait"
+      },
+      "features": [
+        "Sample a video at one-second intervals.",
+        "Save detected faces alongside their source timestamps."
+      ],
+      "challenges": [],
+      "futureImprovements": [
+        "Classify the cropped faces using a pretrained model.",
+        "Combine frame predictions into a video-level result."
+      ]
+    },
+    {
+      "id": "paint",
+      "title": "Paint Tool",
+      "category": "Creative tools",
+      "shortDescription": "A browser sketchpad for freehand lines, geometric shapes and lettering.",
+      "description": "Built for a college winter assignment, this canvas editor lets you move between sketching, constructing shapes and setting type. Undo and redo make it easy to experiment before saving a drawing.",
+      "technologies": [
+        "JavaScript",
+        "Canvas API",
+        "HTML",
+        "CSS"
+      ],
+      "timeline": "Jan 2026",
+      "status": "completed",
+      "featured": false,
+      "links": {
+        "github": "https://github.com/rudragoyal07/Paint-tool",
+        "live": "https://paint-tool-by-rudra.netlify.app/paint"
+      },
+      "media": {
+        "thumbnail": "./images/projects/paint.webp",
+        "alt": "Mountain sketch drawn in the deployed Paint Tool editor"
+      },
+      "features": [
+        "Switch between pencil, pen and sketch tools.",
+        "Add shapes or text, choose a colour and save the drawing."
+      ],
+      "challenges": [],
+      "futureImprovements": [
+        "Add an eraser, a fill tool and layer support."
+      ]
+    },
+    {
+      "id": "homa",
+      "title": "HOMA",
+      "category": "Household management",
+      "shortDescription": "Household management tools for recurring tasks, task history and notes.",
+      "description": "As a Development Intern, I helped build HOMA’s household management platform, including recurring tasks, task history and notes.",
+      "technologies": [],
+      "timeline": "",
+      "status": "internship",
+      "featured": false,
+      "links": {
+        "github": null,
+        "live": null
+      },
+      "media": {
+        "thumbnail": "./images/projects/homa.webp",
+        "alt": "Sunlit living room, an illustrative photograph for HOMA"
+      },
+      "features": [],
+      "challenges": [],
+      "futureImprovements": []
     }
   ]
 }
