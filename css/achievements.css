@@ -3,7 +3,7 @@
    ============================================================ */
 
 #achievements {
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--bg-secondary);
 }
 
 .achievements__grid {
@@ -22,6 +22,10 @@
   overflow: hidden;
   transition: transform var(--trans-med);
 }
+
+.achievement-card:nth-child(3n + 1) { border-top: 4px solid #ffc16b; }
+.achievement-card:nth-child(3n + 2) { border-top: 4px solid #95cfdf; }
+.achievement-card:nth-child(3n) { border-top: 4px solid #c4b3e9; }
 
 .achievement-card:hover {
   transform: translateY(-6px);
@@ -58,7 +62,7 @@
 }
 
 .achievement-card:hover .achievement-card__icon {
-  background: rgba(0, 180, 255, 0.15);
+  background: rgba(var(--accent-rgb), 0.15);
   border-color: var(--border-mid);
 }
 
@@ -86,8 +90,8 @@
 }
 
 .achievement-card__role {
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
+  font-family: var(--font-heading);
+  font-size: 1.36rem;
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.3;

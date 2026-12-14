@@ -15,8 +15,8 @@
 
 .gear-system {
   position: absolute;
-  color: var(--accent);
-  opacity: 0.15; /* Blueprint aesthetic, sitting in the deep background */
+  color: #467a8b;
+  opacity: .19;
   width: 600px;
   height: 600px;
 }
@@ -63,7 +63,7 @@
   .gear-system {
     width: 350px;
     height: 350px;
-    opacity: 0.08; /* Fade slightly on mobile so it doesn't crowd text */
+    opacity: .15;
   }
   .gear-system--tr {
     top: -100px;

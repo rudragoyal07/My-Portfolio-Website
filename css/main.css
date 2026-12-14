@@ -18,6 +18,7 @@
   width: 100vw;
   height: 100vh;
   z-index: 0;
+  opacity: .23;
   pointer-events: none;
 }
 
@@ -39,7 +40,7 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -51,17 +52,17 @@
 .section__eyebrow::after {
   content: '';
   display: block;
-  width: 32px;
-  height: 1px;
-  background: var(--accent);
-  opacity: 0.5;
+  width: 16px;
+  height: 2px;
+  background: #ffb23b;
+  opacity: 1;
 }
 
 .section__title {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: clamp(2.2rem, 4vw, 3.5rem);
-  font-weight: 600;
-  color: var(--text-primary);
+  font-weight: 700;
+  color: var(--orange);
   line-height: 1.15;
   margin-bottom: var(--sp-4);
 }
@@ -92,21 +93,22 @@
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--bg-primary);
+  background: var(--action);
+  color: #fff;
   box-shadow: 0 0 0 transparent;
 }
 
 .btn-primary:hover {
-  background: var(--accent-bright);
-  box-shadow: 0 0 30px var(--accent-glow-md), 0 0 60px var(--accent-glow);
+  background: var(--accent);
+  box-shadow: var(--surface-shadow);
   transform: translateY(-2px);
 }
 
 .btn-outline {
   background: transparent;
   color: var(--accent);
-  border: 1.5px solid var(--border-mid);
+  border: 1px solid #efa53c;
+  border-radius: 8px;
 }
 
 .btn-outline:hover {
@@ -126,10 +128,7 @@
 .gradient-noise {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 20% 50%, rgba(0, 100, 200, 0.07) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 20%, rgba(0, 50, 150, 0.05) 0%, transparent 50%),
-    radial-gradient(ellipse at 60% 80%, rgba(0, 80, 180, 0.04) 0%, transparent 40%);
+  background: radial-gradient(ellipse at 88% 24%, #e6f5fc50, transparent 40%);
   animation: gradientShift 12s ease-in-out infinite alternate;
   pointer-events: none;
   z-index: 0;
@@ -143,41 +142,21 @@
 
 /* ── Glassmorphism Card ─────────────────────────────────── */
 .glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--surface-shadow);
   transition: border-color var(--trans-med), box-shadow var(--trans-med);
 }
-
-.glass-card:hover {
-  border-color: var(--border-mid);
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), 0 0 40px var(--accent-glow);
-}
+.glass-card:hover { border-color: var(--border-mid); box-shadow: 0 14px 30px #24242414; }
 
 /* ── Tag / Chip ─────────────────────────────────────────── */
 .tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 14px;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  background: rgba(0, 180, 255, 0.08);
-  color: var(--accent-bright);
-  border: 1px solid rgba(0, 180, 255, 0.15);
-  transition: var(--trans-fast);
+  display: inline-flex; align-items: center; padding: 5px 11px;
+  border-radius: 6px; background: #f4f4f2; color: var(--text-secondary);
+  font: 550 .77rem/1.5 var(--font-display); transition: var(--trans-fast);
 }
-
-.tag:hover {
-  background: rgba(0, 180, 255, 0.15);
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px var(--accent-glow);
-}
+.tag:hover { background: var(--apricot); color: var(--accent); transform: translateY(-2px); }
 
 /* ── Scroll Reveal (initial state) ─────────────────────── */
 .reveal {
@@ -199,7 +178,7 @@
   text-transform: uppercase;
   background: var(--success-dim);
   color: var(--success);
-  border: 1px solid rgba(0, 255, 136, 0.2);
+  border: 1px solid rgba(29, 111, 78, 0.2);
 }
 
 .status-dot {
@@ -212,8 +191,8 @@
 }
 
 @keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.4); }
-  50%       { box-shadow: 0 0 0 6px rgba(0, 255, 136, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(29, 111, 78, 0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(29, 111, 78, 0); }
 }
 
 /* ── Divider ────────────────────────────────────────────── */
@@ -268,5 +247,11 @@
 @media (max-width: 480px) {
   :root {
     --section-py: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about > .container, #about ~ section > .container, .about__image-frame img {
+    transform: none !important;
   }
 }

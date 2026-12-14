@@ -73,7 +73,7 @@ export function initParticles(canvasId = 'ember-canvas') {
     draw() {
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(0, 180, 255, 0.6)';
+      ctx.fillStyle = 'rgba(136, 150, 158, 0.6)';
       ctx.fill();
     }
   }
@@ -188,7 +188,7 @@ export function initParticles(canvasId = 'ember-canvas') {
 
         if (dist < MAX_DISTANCE) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(0, 180, 255, ${0.15 * (1 - dist / MAX_DISTANCE)})`;
+          ctx.strokeStyle = `rgba(136, 150, 158, ${0.15 * (1 - dist / MAX_DISTANCE)})`;
           ctx.lineWidth = 1;
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(particles[j].x, particles[j].y);
@@ -203,7 +203,7 @@ export function initParticles(canvasId = 'ember-canvas') {
       
       if (distMouse < mouse.radius) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(0, 180, 255, ${0.4 * (1 - distMouse / mouse.radius)})`;
+          ctx.strokeStyle = `rgba(136, 150, 158, ${0.4 * (1 - distMouse / mouse.radius)})`;
           ctx.lineWidth = 1.5;
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(mouse.x, mouse.y);

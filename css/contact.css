@@ -3,7 +3,7 @@
    ============================================================ */
 
 #contact {
-  background: transparent;
+  background: #fff;
 }
 
 .contact__grid {
@@ -21,7 +21,7 @@
 }
 
 .contact__heading {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: clamp(2rem, 3.5vw, 3rem);
   font-weight: 600;
   line-height: 1.15;
@@ -29,8 +29,8 @@
 }
 
 .contact__heading em {
-  font-style: italic;
-  color: var(--accent);
+  font-style: normal;
+  color: var(--orange);
 }
 
 .contact__subtext {
@@ -43,17 +43,17 @@
 .contact__items {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
+  gap: var(--sp-2);
 }
 
 .contact__item {
   display: flex;
   align-items: center;
   gap: var(--sp-4);
-  padding: var(--sp-4) var(--sp-5);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: rgba(0, 0, 0, 0.2);
+  padding: 10px 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-card);
   transition: var(--trans-med);
   text-decoration: none;
 }
@@ -68,8 +68,8 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-md);
-  background: var(--accent-glow);
-  border: 1px solid var(--border-subtle);
+  background: var(--sky);
+  border: 1px solid transparent;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -78,14 +78,14 @@
 }
 
 .contact__item:hover .contact__item-icon {
-  background: rgba(0, 180, 255, 0.2);
+  background: rgba(var(--accent-rgb), 0.2);
   border-color: var(--border-mid);
 }
 
 .contact__item-icon svg {
   width: 18px;
   height: 18px;
-  color: var(--accent);
+  color: #165873;
 }
 
 .contact__item-label {
@@ -114,6 +114,7 @@
 
 /* ── Right: Form ─────────────────────────────────────────── */
 .contact__form-wrap {
+  border-top: 4px solid var(--orange);
   padding: var(--sp-10);
   position: relative;
 }
@@ -143,8 +144,8 @@
 .form__textarea {
   width: 100%;
   padding: 14px 18px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid var(--border-subtle);
+  background: #fafafa;
+  border: 1px solid var(--border-mid);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -162,8 +163,8 @@
 .form__input:focus,
 .form__textarea:focus {
   border-color: var(--accent);
-  background: rgba(0, 180, 255, 0.03);
-  box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.10);
+  background: rgba(var(--accent-rgb), 0.03);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.10);
   outline: none;
 }
 

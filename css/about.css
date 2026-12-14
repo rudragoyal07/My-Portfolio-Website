@@ -3,7 +3,7 @@
    ============================================================ */
 
 #about {
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--bg-primary);
 }
 
 .about__grid {
@@ -16,6 +16,11 @@
 /* ── Left column: visual block ──────────────────────────── */
 .about__visual {
   position: relative;
+}
+
+.about__visual::before {
+  content: ''; position: absolute; inset: 8% -4% -3% 10%;
+  background: var(--lilac); border-radius: 32px 32px 32px 8px; pointer-events: none;
 }
 
 .about__image-frame {
@@ -35,7 +40,7 @@
      0% = top, 50% = center, 100% = bottom. 
   */
   object-position: center 25%;
-  filter: grayscale(20%) contrast(1.05);
+  filter: saturate(.98);
   transition: filter var(--trans-slow);
 }
 
@@ -62,27 +67,21 @@
 /* Floating badge */
 .about__badge {
   position: absolute;
-  bottom: -20px;
-  right: -20px;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
+  bottom: 6%; right: -10px; min-width: 122px; padding: 14px 20px;
+  border-radius: 12px; background: var(--charcoal); color: white;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 30px var(--accent-glow);
+  box-shadow: var(--surface-shadow);
 }
 
 .about__badge-number {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: 2.2rem;
   font-weight: 700;
-  color: var(--accent);
+  color: #ffbe75;
   line-height: 1;
 }
 
@@ -92,7 +91,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: #fff;
   text-align: center;
 }
 
@@ -124,7 +123,7 @@
 }
 
 .about__heading {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: clamp(2rem, 3.5vw, 3rem);
   font-weight: 600;
   line-height: 1.15;
@@ -132,8 +131,8 @@
 }
 
 .about__heading em {
-  font-style: italic;
-  color: var(--accent);
+  font-style: normal;
+  color: var(--orange);
 }
 
 .about__bio {
@@ -177,7 +176,7 @@
 }
 
 .about__stat-value {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 700;
   color: var(--accent);
