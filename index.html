@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ── SEO ─────────────────────────────────────────────── -->
-  <title>Rudra Goyal | Software Developer & ML Enthusiast | IIT Roorkee</title>
+  <title>Rudra Goyal | Software Developer, ML and Entrepreneurship Enthusiast | IIT Roorkee</title>
   <meta name="description"
-        content="Rudra Goyal — Software Developer and Machine Learning Enthusiast at IIT Roorkee. Building full-stack web products and intelligent systems end to end.">
+        content="Rudra Goyal — Software Developer, ML and Entrepreneurship Enthusiast at IIT Roorkee. Building full-stack web products and intelligent systems end to end.">
   <meta name="keywords"
-        content="Rudra Goyal, IIT Roorkee, Software Developer, Machine Learning, Portfolio, Full Stack Developer, React, Python">
+        content="Rudra Goyal, IIT Roorkee, Software Developer, Machine Learning, Entrepreneurship, Portfolio, Full Stack Developer, React, Python">
   <meta name="author" content="Rudra Goyal">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#02040A">
+  <meta name="theme-color" content="#ffffff">
 
   <!-- ── Open Graph ──────────────────────────────────────── -->
   <meta property="og:type"        content="website">
-  <meta property="og:title"       content="Rudra Goyal | Software Developer & ML Enthusiast">
+  <meta property="og:title"       content="Rudra Goyal | Software Developer, ML and Entrepreneurship Enthusiast">
   <meta property="og:description" content="Portfolio of Rudra Goyal — building products end to end at IIT Roorkee.">
   <meta property="og:image"       content="./images/rudra.jpg">
   <meta property="og:url"         content="https://rudragoyal.dev">
@@ -24,7 +24,7 @@
   <!-- ── Twitter Card ────────────────────────────────────── -->
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Rudra Goyal | Developer Portfolio">
-  <meta name="twitter:description" content="Software Developer & ML Enthusiast at IIT Roorkee.">
+  <meta name="twitter:description" content="Software Developer, ML and Entrepreneurship Enthusiast at IIT Roorkee.">
   <meta name="twitter:image"       content="./images/rudra.jpg">
 
   <!-- ── Schema.org ──────────────────────────────────────── -->
@@ -33,7 +33,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Rudra Goyal",
-    "jobTitle": "Software Developer & ML Enthusiast",
+    "jobTitle": "Software Developer, ML and Entrepreneurship Enthusiast",
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Indian Institute of Technology Roorkee"
@@ -52,23 +52,22 @@
   </script>
 
   <!-- ── Fonts ────────────────────────────────────────────── -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
+  <link rel="preload" href="./fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/poppins-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- ── Stylesheets ─────────────────────────────────────── -->
   <link rel="stylesheet" href="./css/variables.css">
   <link rel="stylesheet" href="./css/reset.css">
   <link rel="stylesheet" href="./css/main.css">
   <link rel="stylesheet" href="./css/cursor.css">
-  <link rel="stylesheet" href="./css/gears.css">
+  <link rel="stylesheet" href="./css/gears.css?v=2">
   <link rel="stylesheet" href="./css/nav.css">
   <link rel="stylesheet" href="./css/hero.css">
   <link rel="stylesheet" href="./css/about.css">
-  <link rel="stylesheet" href="./css/education.css">
-  <link rel="stylesheet" href="./css/projects.css">
-  <link rel="stylesheet" href="./css/skills.css">
+  <link rel="stylesheet" href="./css/card-stack.css?v=card-fan-3">
+  <link rel="stylesheet" href="./css/education.css?v=card-fan-1">
+  <link rel="stylesheet" href="./css/projects.css?v=card-fan-1">
+  <link rel="stylesheet" href="./css/skills.css?v=card-fan-1">
   <link rel="stylesheet" href="./css/achievements.css">
   <link rel="stylesheet" href="./css/contact.css">
   <link rel="stylesheet" href="./css/footer.css">
@@ -82,15 +81,6 @@
 
   <style>
     /* ── Inline critical CSS ──────────────────────────────── */
-    body {
-      background-color: #02040A;
-      background-image: 
-        linear-gradient(rgba(0, 180, 255, 0.1) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 180, 255, 0.1) 1px, transparent 1px);
-      background-size: 50px 50px;
-      background-position: center center;
-      background-attachment: fixed;
-    }
     .js-loading { opacity: 0; }
     html.loaded .js-loading { animation: fadeIn 0.4s ease forwards; }
     @keyframes fadeIn { to { opacity: 1; } }
@@ -99,22 +89,6 @@
     @keyframes shimmer {
       from { opacity: 0.3; }
       to   { opacity: 0.6; }
-    }
-
-    /* Featured project badge */
-    .project-card__featured-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      font-size: 11px;
-      background: rgba(255, 180, 0, 0.15);
-      color: #FFB800;
-      border: 1px solid rgba(255, 180, 0, 0.3);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 600;
-      letter-spacing: 0.08em;
     }
 
   </style>
@@ -134,7 +108,6 @@
   <!-- ══════════════════════════════════════════════════════ -->
   <nav id="navbar" class="nav" role="navigation" aria-label="Main navigation">
     <a href="#hero" class="nav__logo" aria-label="Rudra Goyal - Back to top">
-      <span class="nav__logo-dot" aria-hidden="true"></span>
       Rudra Goyal
     </a>
 
@@ -148,16 +121,13 @@
     </ul>
 
     <a href="mailto:rudra_g@me.iitr.ac.in" class="nav__cta" id="nav-hire" data-cursor-hover>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-        <polyline points="22,6 12,13 2,6"/>
-      </svg>
-      Get In Touch
+      Get in touch
+      <span class="nav__cta-arrow" aria-hidden="true">↗</span>
     </a>
 
     <!-- Mobile hamburger -->
     <button class="nav__hamburger"
-            id="nav-hamburger"
+            type="button" id="nav-hamburger"
             aria-label="Toggle mobile menu"
             aria-expanded="false"
             aria-controls="nav-mobile">
@@ -168,7 +138,7 @@
   </nav>
 
   <!-- Mobile Menu -->
-  <div class="nav__mobile" id="nav-mobile" aria-label="Mobile navigation">
+  <div class="nav__mobile" id="nav-mobile" role="navigation" aria-label="Mobile navigation" inert>
     <a href="#about"        class="nav__mobile-link" id="mob-about">About</a>
     <a href="#education"    class="nav__mobile-link" id="mob-education">Education</a>
     <a href="#projects"     class="nav__mobile-link" id="mob-projects">Projects</a>
@@ -190,42 +160,49 @@
     <!-- ════════════════════════════════════════════════════ -->
     <section id="hero" aria-label="Hero introduction">
 
-      <!-- Background glow -->
+      <!-- The portrait bubble follows the profile as the hero scrolls. -->
       <div class="hero__bg-glow" aria-hidden="true"></div>
 
       <!-- Fullscreen photo layer — clip-path animated to circle -->
       <div class="hero__photo-layer" aria-hidden="true">
-        <img src="./images/rudra-hero.jpg?v=1" alt="Rudra Goyal — Software Developer">
+        <img src="./images/rudra-hero.jpg?v=1" alt="Portrait of Rudra Goyal">
       </div>
 
       <!-- Portal decorative rings -->
       <div class="hero__portal-ring"       aria-hidden="true"></div>
       <div class="hero__portal-ring-outer" aria-hidden="true"></div>
 
-      <!-- Hero Content -->
-      <div class="hero__content">
-
-        <!-- Flanking tagline text -->
-        <div class="hero__text-left" aria-hidden="true">
-          <span class="hero__word">I <em>explore</em>,</span>
-          <span class="hero__word">I <em>learn</em>,</span>
-        </div>
-
-        <div class="hero__text-right" aria-hidden="true">
-          <span class="hero__word">and then</span>
-          <span class="hero__word hero__word--accent">execute the best</span>
-        </div>
+      <div class="hero__content" aria-label="Profile highlights" role="group">
+        <a class="hero__badge hero__badge--study" href="#education">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v5c4 3 8 3 12 0v-5m4-2v6"/></svg>
+          <span><strong>IIT Roorkee</strong><small>Mechanical Engineering</small></span>
+        </a>
+        <a class="hero__badge hero__badge--lead" href="#achievements">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg>
+          <span><strong>Senior Manager</strong><small>E-Cell, IIT Roorkee</small></span>
+        </a>
+        <a class="hero__badge hero__badge--source" href="https://github.com/Ibrahim2750mi/Liquid-Red/pull/45" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10m12-8c0 5-3 5-8 5H6"/></svg>
+          <strong>Open source contributor</strong>
+        </a>
+        <a class="hero__badge hero__badge--build" href="#projects">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-2 18"/></svg>
+          <span><strong>Development &amp; ML</strong><small>Web apps &amp; computer vision</small></span>
+        </a>
       </div>
 
-      <!-- Floating name label -->
-      <div class="hero__name" aria-hidden="true">
-        <span class="hero__name-text">Rudra Goyal &nbsp;·&nbsp; IIT Roorkee</span>
+      <div class="hero__name">
+        <h1 class="hero__name-text">Rudra Goyal</h1>
+        <p class="hero__intro-role">Software Developer, ML and Entrepreneurship Enthusiast</p>
+        <p class="hero__intro-quote">I study mechanical engineering at IIT Roorkee. I write software to explore how things move and take shape, from robotic arms on the web to 3D meshes in Python.</p>
+        <a class="btn btn-outline hero__intro-link" href="#projects">View my projects <span aria-hidden="true">↗</span></a>
       </div>
 
       <!-- Info panel — appears after scroll animation -->
-      <div class="hero__info-panel" id="heroInfoPanel" aria-label="Introduction">
-        <h1 class="hero__info-name">Rudra<br>Goyal</h1>
-        <p class="hero__info-title">Software Developer &amp; ML Enthusiast</p>
+      <div class="hero__info-panel" id="heroInfoPanel" aria-label="Introduction" inert>
+        <h2 class="hero__info-name">Rudra Goyal</h2>
+        <p class="hero__info-title">Software Developer, ML and Entrepreneurship Enthusiast</p>
+        <p class="hero__info-bio">At HOMA, I helped build tools for families to manage recurring tasks. Outside the classroom, I help organize E-Summit at IIT Roorkee.</p>
 
         <p class="hero__info-location">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -303,7 +280,7 @@
           <div class="about__visual">
             <div class="about__image-frame">
               <img src="./images/rudra-about.jpg?v=1"
-                   alt="Rudra Goyal — Software Developer and ML Enthusiast at IIT Roorkee"
+                   alt="Rudra Goyal — Software Developer, ML and Entrepreneurship Enthusiast at IIT Roorkee"
                    loading="lazy">
             </div>
             <div class="about__badge" aria-label="2nd year student">
@@ -374,185 +351,72 @@
     <section id="education" class="section" aria-labelledby="education-heading">
       <div class="container">
         <div class="section__header">
-          <div class="section__eyebrow" aria-hidden="true">Academic Background</div>
           <h2 id="education-heading" class="section__title">Education</h2>
           <p class="section__subtitle">
-            Building a strong technical foundation at one of India's premier institutions.
+            From school mathematics and science to mechanical engineering at IIT Roorkee.
           </p>
         </div>
 
-        <div class="education__carousel-wrapper">
-          <button class="education__nav-btn prev-btn" id="edu-prev" aria-label="Previous education" data-cursor-hover>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-          
-          <div class="education__list" id="education-track" role="list">
-
-            <!-- Blue Birds International School -->
-            <div class="education__card glass-card" role="listitem">
-              <div class="education__header">
-                <div class="education__logo-wrap" aria-hidden="true">BBI</div>
-
-                <div class="education__info">
-                  <h3 class="education__school">Blue Birds International School</h3>
-                  <div class="education__meta">
-                    <span class="education__meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                      </svg>
-                      Class 10th
-                    </span>
-                    <span class="education__meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                      </svg>
-                      Score: 97.2%
-                    </span>
-                    <span class="education__meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                        <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
-                        <line x1="3" y1="10" x2="21" y2="10"/>
-                      </svg>
-                      Passed: 2023
-                    </span>
-                  </div>
+        <div class="card-stack" role="region" aria-roledescription="carousel" aria-labelledby="education-heading">
+          <div class="card-stack__frame">
+            <button class="card-stack__control prev-btn" id="edu-prev" type="button" aria-label="Previous school" aria-controls="education-track" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div id="education-track" class="card-stack__track">
+              <article class="card-stack__slide education__card education__card--iit" aria-labelledby="school-iit">
+                <div class="education__cover">
+                  <img class="education__photo" src="./images/iit-roorkee-thomason.webp" width="1280" height="720" loading="lazy" alt="The white dome and colonnade of IIT Roorkee’s James Thomason Building beyond the campus lawn">
+                  <span class="education__year">2025 – 2029</span>
                 </div>
-
-                <div class="education__year-badge" aria-label="Graduated 2023">
-                  Class of 2023
+                <div class="education__details">
+                  <h3 class="education__school" id="school-iit">Indian Institute of Technology, Roorkee</h3>
+                  <p class="education__degree">B.Tech · Mechanical Engineering</p>
+                  <p class="education__meta">Roorkee, Uttarakhand, India</p>
                 </div>
-              </div>
-
-              <div class="education__divider" aria-hidden="true"></div>
-
-              <div>
-                <p class="education__courses-label">Relevant Coursework</p>
-                <div class="education__courses" role="list" aria-label="Relevant courses">
-                  <span class="tag" role="listitem">Basic Mathematics</span>
-                  <span class="tag" role="listitem">Basic Science</span>
-                  <span class="tag" role="listitem">Social Science</span>
-                  <span class="tag" role="listitem">English Language</span>
-                  <span class="tag" role="listitem">Hindi Language</span>
+                <div class="education__coursework card-stack__caption">
+                  <p class="education__courses-label">Relevant coursework</p>
+                  <ul class="education__courses" aria-label="Relevant coursework at Indian Institute of Technology, Roorkee"><li class="tag">Linear Algebra</li><li class="tag">Probability &amp; Statistics</li><li class="tag">Engineering Mathematics</li><li class="tag">Programming &amp; Data Structures</li><li class="tag">Data Science</li></ul>
+                  <p class="education__credit">Photo by <a href="https://commons.wikimedia.org/wiki/File:Admin_Block_IIT-R.JPG">Sanyam Bahga</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> · Cropped for display</p>
                 </div>
-              </div>
+              </article>
+              <article class="card-stack__slide education__card education__card--ais" aria-labelledby="school-ais">
+                <div class="education__cover">
+                  <span class="education__monogram" aria-hidden="true">AIS</span>
+                  <span class="education__year">2023 – 2025</span>
+                </div>
+                <div class="education__details">
+                  <h3 class="education__school" id="school-ais">Aryabhatta International School</h3>
+                  <p class="education__degree">Class 12 · Physics, Chemistry &amp; Mathematics</p>
+                  <p class="education__meta">Score of 95.6%</p>
+                </div>
+                <div class="education__coursework card-stack__caption">
+                  <p class="education__courses-label">Relevant coursework</p>
+                  <ul class="education__courses" aria-label="Relevant coursework at Aryabhatta International School"><li class="tag">Mathematics</li><li class="tag">Physics</li><li class="tag">Chemistry</li><li class="tag">Physical Education</li><li class="tag">English Language</li></ul>
+                </div>
+              </article>
+              <article class="card-stack__slide education__card education__card--bbi" aria-labelledby="school-bbi">
+                <div class="education__cover">
+                  <span class="education__monogram" aria-hidden="true">BBI</span>
+                  <span class="education__year">Class of 2023</span>
+                </div>
+                <div class="education__details">
+                  <h3 class="education__school" id="school-bbi">Blue Birds International School</h3>
+                  <p class="education__degree">Class 10</p>
+                  <p class="education__meta">Score of 97.2%</p>
+                </div>
+                <div class="education__coursework card-stack__caption">
+                  <p class="education__courses-label">Relevant coursework</p>
+                  <ul class="education__courses" aria-label="Relevant coursework at Blue Birds International School"><li class="tag">Basic Mathematics</li><li class="tag">Basic Science</li><li class="tag">Social Science</li><li class="tag">English Language</li><li class="tag">Hindi Language</li></ul>
+                </div>
+              </article>
             </div>
-
-            <!-- Aryabhatta International School -->
-            <div class="education__card glass-card" role="listitem">
-              <div class="education__header">
-                <div class="education__logo-wrap" aria-hidden="true">AIS</div>
-
-                <div class="education__info">
-                  <h3 class="education__school">Aryabhatta International School</h3>
-                  <div class="education__meta">
-                    <span class="education__meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                      </svg>
-                      Class 12th (PCM)
-                    </span>
-                    <span class="education__meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                      </svg>
-                      Score: 95.6%
-                    </span>
-                    <span class="education__meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                        <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
-                        <line x1="3" y1="10" x2="21" y2="10"/>
-                      </svg>
-                      2023 — 2025
-                    </span>
-                  </div>
-                </div>
-
-                <div class="education__year-badge" aria-label="Graduated 2025">
-                  Class of 2025
-                </div>
-              </div>
-
-              <div class="education__divider" aria-hidden="true"></div>
-
-              <div>
-                <p class="education__courses-label">Relevant Coursework</p>
-                <div class="education__courses" role="list" aria-label="Relevant courses">
-                  <span class="tag" role="listitem">Mathematics</span>
-                  <span class="tag" role="listitem">Physics</span>
-                  <span class="tag" role="listitem">Chemistry</span>
-                  <span class="tag" role="listitem">Physical Education</span>
-                  <span class="tag" role="listitem">English Language</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- IIT Roorkee -->
-            <div class="education__card glass-card" role="listitem">
-              <div class="education__header">
-                <div class="education__logo-wrap" aria-hidden="true">IIT</div>
-
-                <div class="education__info">
-                  <h3 class="education__school">Indian Institute of Technology, Roorkee</h3>
-                  <div class="education__meta">
-                    <span class="education__meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                      </svg>
-                      B.Tech — Mechanical Engineering
-                    </span>
-                    <span class="education__meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                        <circle cx="12" cy="10" r="3"/>
-                      </svg>
-                      Roorkee, Uttarakhand, India
-                    </span>
-                    <span class="education__meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                        <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
-                        <line x1="3" y1="10" x2="21" y2="10"/>
-                      </svg>
-                      2025 — 2029
-                    </span>
-                  </div>
-                </div>
-
-                <div class="education__year-badge" aria-label="Graduating 2029">
-                  Class of 2029
-                </div>
-              </div>
-
-              <div class="education__divider" aria-hidden="true"></div>
-
-              <div>
-                <p class="education__courses-label">Relevant Coursework</p>
-                <div class="education__courses" role="list" aria-label="Relevant courses">
-                  <span class="tag" role="listitem">Linear Algebra</span>
-                  <span class="tag" role="listitem">Probability &amp; Statistics</span>
-                  <span class="tag" role="listitem">Engineering Mathematics</span>
-                  <span class="tag" role="listitem">Programming &amp; Data Structures</span>
-                  <span class="tag" role="listitem">Data Science</span>
-                </div>
-              </div>
-            </div>
-
+            <button class="card-stack__control next-btn" id="edu-next" type="button" aria-label="Next school" aria-controls="education-track" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
-
-          <button class="education__nav-btn next-btn" id="edu-next" aria-label="Next education" data-cursor-hover>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
+          <div class="card-stack__count" aria-hidden="true"></div>
+          <div class="card-stack__captions"></div>
+          <span class="card-stack__status" role="status" aria-atomic="true"></span>
         </div>
       </div>
     </section><!-- /education -->
@@ -571,28 +435,29 @@
           </p>
         </div>
 
-        <div class="projects__carousel-wrapper">
-          <button class="projects__nav-btn prev-btn" id="proj-prev" aria-label="Previous project" data-cursor-hover>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
+        <div class="projects__carousel card-stack" role="region" aria-roledescription="carousel" aria-labelledby="projects-heading">
+          <div class="projects__carousel-wrapper card-stack__frame">
+            <button type="button" class="projects__nav-btn card-stack__control prev-btn" id="proj-prev" aria-label="Previous project" aria-controls="projects-grid" hidden data-cursor-hover>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
 
-          <!-- Projects track — populated dynamically from projects.json -->
-          <div class="projects__grid"
-               id="projects-grid"
-               role="list"
-               aria-label="Portfolio projects"
-               aria-live="polite"
-               aria-busy="true">
-            <!-- Rendered by js/sections/projects.js -->
+            <!-- Projects track — populated dynamically from projects.json -->
+            <div class="projects__grid card-stack__track"
+                 id="projects-grid"
+                 aria-busy="true">
+              <!-- Rendered by js/sections/projects.js -->
+            </div>
+
+            <button type="button" class="projects__nav-btn card-stack__control next-btn" id="proj-next" aria-label="Next project" aria-controls="projects-grid" hidden data-cursor-hover>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
           </div>
-
-          <button class="projects__nav-btn next-btn" id="proj-next" aria-label="Next project" data-cursor-hover>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
+          <div class="projects__captions card-stack__captions"></div>
+          <span id="project-position" class="card-stack__status" role="status" aria-atomic="true"></span>
         </div>
 
         <div class="projects__footer">
@@ -614,19 +479,26 @@
     <section id="skills" class="section" aria-labelledby="skills-heading">
       <div class="container">
         <div class="section__header">
-          <div class="section__eyebrow" aria-hidden="true">Technical Arsenal</div>
           <h2 id="skills-heading" class="section__title">Skills</h2>
           <p class="section__subtitle">
-            A diverse stack spanning the full software development lifecycle — from frontend to ML.
+            The languages, tools and teamwork behind my projects.
           </p>
         </div>
 
-        <!-- Skills grid — populated dynamically by js/sections/skills.js -->
-        <div class="skills__grid"
-             id="skills-grid"
-             role="list"
-             aria-label="Skills by category">
-          <!-- Rendered by js/sections/skills.js -->
+        <div class="card-stack" role="region" aria-roledescription="carousel" aria-labelledby="skills-heading">
+          <div class="card-stack__frame">
+            <button class="card-stack__control prev-btn" id="skills-prev" type="button" aria-label="Previous skill category" aria-controls="skills-grid" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div id="skills-grid" class="card-stack__track">
+              <!-- Categories are populated by js/sections/skills.js. -->
+            </div>
+            <button class="card-stack__control next-btn" id="skills-next" type="button" aria-label="Next skill category" aria-controls="skills-grid" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          <div class="card-stack__count" aria-hidden="true"></div>
+          <span class="card-stack__status" role="status" aria-atomic="true"></span>
         </div>
       </div>
     </section><!-- /skills -->
@@ -648,20 +520,19 @@
         <div class="achievements__grid" role="list" aria-label="Achievements and leadership roles">
 
           <!-- E-Cell -->
-          <article class="achievement-card glass-card reveal" role="listitem">
+          <article class="achievement-card glass-card" role="listitem">
             <div class="achievement-card__icon" aria-hidden="true">
               <img src="./images/ecell.png" alt="E-Cell Logo">
             </div>
             <span class="achievement-card__org">Entrepreneurship Cell</span>
-            <h3 class="achievement-card__role">Core Team Member</h3>
+            <h3 class="achievement-card__role">Senior Manager</h3>
             <p class="achievement-card__desc">
-              Active core team member of E-Cell IIT Roorkee — one of India's most active entrepreneurship cells,
-              fostering startup culture and innovation on campus.
+              I work with the E-Cell team to bring students, founders and investors together at IIT Roorkee.
             </p>
           </article>
 
           <!-- E-Summit -->
-          <article class="achievement-card glass-card reveal" role="listitem">
+          <article class="achievement-card glass-card" role="listitem">
             <div class="achievement-card__icon" aria-hidden="true">
               <img src="./images/esummit.png" alt="E-Summit Logo">
             </div>
@@ -674,7 +545,7 @@
           </article>
 
           <!-- Cinema Club -->
-          <article class="achievement-card glass-card reveal" role="listitem">
+          <article class="achievement-card glass-card" role="listitem">
             <div class="achievement-card__icon" aria-hidden="true">
               <img src="./images/cinemaclub.png" alt="Cinema Club Logo">
             </div>
@@ -878,7 +749,7 @@
   </footer>
 
   <!-- ── Entry Script ──────────────────────────────────────── -->
-  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/main.js?v=auto-entrance"></script>
 
   <!-- Update footer year -->
   <script>

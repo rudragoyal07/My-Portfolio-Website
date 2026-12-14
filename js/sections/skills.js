@@ -1,3 +1,5 @@
+import { initCardStack } from '../ui/cardStack.js?v=card-fan-1';
+
 /**
  * SKILLS SECTION — skills.js
  *
@@ -54,7 +56,6 @@ const SKILLS_DATA = [
     title: 'Soft Skills',
     icon: 'users',
     skills: ['Leadership', 'Public Speaking', 'Problem Solving', 'Team Collaboration', 'Communication', 'Time Management'],
-    modifier: 'soft',
   },
 ];
 
@@ -62,31 +63,18 @@ export function initSkillsSection() {
   const grid = document.getElementById('skills-grid');
   if (!grid) return;
 
-  grid.innerHTML = SKILLS_DATA.map(category => renderCategory(category)).join('');
-}
-
-function renderCategory({ id, title, icon, skills, modifier = '' }) {
-  const iconSvg = getIcon(icon);
-  const tags = skills.map(skill =>
-    `<span class="tag" role="listitem">${skill}</span>`
-  ).join('');
-
-  return `
-    <div class="skill-category glass-card reveal ${modifier ? `skill-category--${modifier}` : ''}"
-         id="skill-${id}"
-         role="region"
-         aria-label="${title} skills">
-      <div class="skill-category__header">
-        <div class="skill-category__icon" aria-hidden="true">
-          ${iconSvg}
-        </div>
-        <h3 class="skill-category__title">${title}</h3>
+  const carousel = grid.closest('.card-stack');
+  grid.innerHTML = SKILLS_DATA.map(({ id, title, icon, skills }) => `
+    <article class="skill-category card-stack__slide" aria-labelledby="skill-${id}">
+      <div class="skill-category__cover">
+        <span class="skill-category__icon" aria-hidden="true">${getIcon(icon)}</span>
+        <ul class="skill-category__tags" aria-label="${title} skills">
+          ${skills.map(skill => `<li>${skill}</li>`).join('')}
+        </ul>
       </div>
-      <div class="skill-category__tags" role="list" aria-label="${title}">
-        ${tags}
-      </div>
-    </div>
-  `;
+      <h3 id="skill-${id}" class="skill-category__title">${title}</h3>
+    </article>`).join('');
+  initCardStack(carousel, { titles: SKILLS_DATA.map(category => category.title), noun: 'category' });
 }
 
 /* ── Minimal inline SVG icons ────────────────────────────── */

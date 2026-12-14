@@ -1,107 +1,82 @@
-/**
- * NAVIGATION — nav.js
- *
- * Handles:
- * - Scroll state (adds --scrolled class when past hero)
- * - Active section highlight via IntersectionObserver
- * - Mobile hamburger menu toggle
- * - Smooth scroll to sections on link click
- */
-
 export function initNav() {
-  const nav        = document.getElementById('navbar');
-  const hamburger  = document.querySelector('.nav__hamburger');
-  const mobileMenu = document.querySelector('.nav__mobile');
-  const navLinks   = document.querySelectorAll('.nav__link, .nav__mobile-link');
-
+  const nav = document.getElementById('navbar');
   if (!nav) return;
+  const links = nav.querySelector('.nav__links');
+  const toggle = nav.querySelector('.nav__hamburger');
+  const menu = document.getElementById('nav-mobile');
+  const sectionLinks = document.querySelectorAll('.nav__link, .nav__mobile-link');
+  const compact = window.matchMedia('(max-width: 960px)');
 
-  /* ── Scroll state ─────────────────────────────────────── */
-  const scrollThreshold = 80;
-
-  const updateScrollState = () => {
-    if (window.scrollY > scrollThreshold) {
-      nav.classList.add('nav--scrolled');
-    } else {
-      nav.classList.remove('nav--scrolled');
+  function positionIndicator() {
+    const link = links.querySelector('[aria-current]');
+    links.style.setProperty('--indicator-visible', link ? '1' : '0');
+    if (link) {
+      links.style.setProperty('--indicator-left', link.offsetLeft + 'px');
+      links.style.setProperty('--indicator-width', link.offsetWidth + 'px');
     }
-  };
-
-  window.addEventListener('scroll', updateScrollState, { passive: true });
-  updateScrollState();
-
-  /* ── Active section highlighting ──────────────────────── */
-  const sections = document.querySelectorAll('section[id]');
-
-  const observerOptions = {
-    rootMargin: '-40% 0px -55% 0px',
-    threshold: 0,
-  };
-
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        navLinks.forEach(link => {
-          const href = link.getAttribute('href');
-          if (href === `#${id}`) {
-            link.classList.add('active');
-          } else {
-            link.classList.remove('active');
-          }
-        });
-      }
-    });
-  }, observerOptions);
-
-  sections.forEach(section => sectionObserver.observe(section));
-
-  /* ── Mobile hamburger ─────────────────────────────────── */
-  if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', () => {
-      const isOpen = hamburger.classList.toggle('open');
-      mobileMenu.classList.toggle('open', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-      hamburger.setAttribute('aria-expanded', isOpen);
-    });
   }
 
-  /* ── Smooth scroll on link click ──────────────────────── */
-  navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href');
-      if (!href || !href.startsWith('#')) return;
+  function markSection(id) {
+    sectionLinks.forEach(link => {
+      if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    positionIndicator();
+  }
 
-      e.preventDefault();
-      const target = document.querySelector(href);
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting);
+    if (visible.length) markSection(visible[visible.length - 1].target.id);
+  }, { rootMargin: '-24% 0px -74% 0px' });
+  document.querySelectorAll('main > section[id]').forEach(section => observer.observe(section));
+  new ResizeObserver(positionIndicator).observe(links);
+  document.fonts.ready.then(positionIndicator);
+
+  function updateElevation() {
+    nav.classList.toggle('nav--scrolled', window.scrollY > 30);
+  }
+  window.addEventListener('scroll', updateElevation, { passive: true });
+  updateElevation();
+
+  function setMenu(open) {
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('open', open);
+    menu.inert = !open;
+  }
+  toggle.addEventListener('click', () => setMenu(menu.inert));
+  compact.addEventListener('change', () => { setMenu(false); positionIndicator(); });
+  function closeFromOutside(event) {
+    if (!menu.inert && !menu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
+  }
+  document.addEventListener('pointerdown', closeFromOutside);
+  document.addEventListener('focusin', closeFromOutside);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.inert) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+
+  [...sectionLinks, nav.querySelector('.nav__logo')].forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = document.querySelector(link.hash);
       if (!target) return;
-
-      // Close mobile menu if open
-      if (mobileMenu && mobileMenu.classList.contains('open')) {
-        mobileMenu.classList.remove('open');
-        hamburger?.classList.remove('open');
-        document.body.style.overflow = '';
+      event.preventDefault();
+      const atTop = target.id === 'hero';
+      const offset = -Math.ceil(nav.getBoundingClientRect().bottom + 10);
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!menu.inert) {
+        setMenu(false);
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
       }
-
-      // Scroll to section — Lenis handles smooth scroll
       if (window.lenisInstance) {
-        window.lenisInstance.scrollTo(target, { offset: -72 });
+        window.lenisInstance.scrollTo(atTop ? 0 : target, { offset: atTop ? 0 : offset, immediate: reduced });
       } else {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.scrollTo({ top: atTop ? 0 : target.getBoundingClientRect().top + window.scrollY + offset, behavior: reduced ? 'instant' : 'smooth' });
       }
     });
   });
-
-  /* ── Logo click → scroll to top ──────────────────────── */
-  const logo = document.querySelector('.nav__logo');
-  if (logo) {
-    logo.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (window.lenisInstance) {
-        window.lenisInstance.scrollTo(0);
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    });
-  }
 }

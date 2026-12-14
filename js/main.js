@@ -10,10 +10,10 @@ import { initParticles }        from './components/particles.js';
 import { initGears }            from './components/gears.js';
 import { initNav }              from './components/nav.js';
 import { initHero }             from './components/hero.js';
-import { initProjectsSection }  from './sections/projects.js';
-import { initSkillsSection }    from './sections/skills.js';
-import { initEducationSection } from './sections/education.js';
-import { initScrollAnimations, initCounters } from './utils/animations.js';
+import { initProjectsSection }  from './sections/projects.js?v=card-fan-1';
+import { initSkillsSection }    from './sections/skills.js?v=card-fan-1';
+import { initEducationSection } from './sections/education.js?v=card-fan-1';
+import { initScrollAnimations, initCounters } from './utils/animations.js?v=auto-entrance';
 
 /* ── Lenis Smooth Scroll ──────────────────────────────────── */
 function initLenis() {
@@ -78,6 +78,7 @@ function initContactForm() {
 
 /* ── Bootstrap ────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', async () => {
+  const entryHash = location.hash;
   // Order: cursor → lenis → particles → nav → hero → sections → scroll anims
 
   initCursor();
@@ -99,4 +100,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Mark page as loaded
   document.documentElement.classList.add('loaded');
+
+  // The initial browser jump can precede the hero pin and the carousel layout.
+  const linkedSection = document.getElementById(entryHash.slice(1));
+  if (linkedSection?.querySelector('.card-stack') &&
+      performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    requestAnimationFrame(() => {
+      const offset = -document.getElementById('navbar').getBoundingClientRect().bottom;
+      if (location.hash !== entryHash || linkedSection.getBoundingClientRect().top <= -offset) return;
+      if (window.lenisInstance) window.lenisInstance.scrollTo(linkedSection, { offset, immediate: true });
+      else window.scrollBy(0, linkedSection.getBoundingClientRect().top + offset);
+    });
+  }
 });

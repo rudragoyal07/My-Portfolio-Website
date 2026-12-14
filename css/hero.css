@@ -6,6 +6,12 @@
   position: relative;
   width: 100%;
   height: 100vh;
+  --portrait-x: 72%;
+  --portrait-y: 52%;
+  --portrait-size: clamp(265px, min(32vw, 56vh), 475px);
+  --portrait-zoom: 0;
+  --bubble-width: min(45vw, 710px);
+  --bubble-height: calc(var(--bubble-width) * .85);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -13,10 +19,15 @@
   background: transparent;
 }
 
-/* ── Background gradient blobs ──────────────────────────── */
+/* Scroll sets the bounds. The surface breathes independently inside them. */
 .hero__bg-glow {
   position: absolute;
-  inset: 0;
+  left: var(--portrait-x);
+  top: var(--portrait-y);
+  translate: -50% -50%;
+  width: var(--bubble-width);
+  height: var(--bubble-height);
+  border-radius: 52% 48% 39% 61%;
   pointer-events: none;
   z-index: 2;
 }
@@ -24,28 +35,25 @@
 .hero__bg-glow::before {
   content: '';
   position: absolute;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 100, 200, 0.12) 0%, transparent 70%);
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 30% 20%, #ecf8fe, var(--sky) 67%);
   animation: bgBreath 6s ease-in-out infinite alternate;
 }
 
 @keyframes bgBreath {
-  0%   { transform: translate(-50%, -50%) scale(0.9); opacity: 0.8; }
-  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  from { transform: scale(.975, .98) rotate(-1deg); }
+  to { transform: scale(1.025, 1.02) rotate(1deg); }
 }
 
 /* ── Fullscreen photo layer (clip-path animated) ─────────── */
 .hero__photo-layer {
+  --diameter: calc(var(--portrait-size) + (46vw - var(--portrait-size)) * var(--portrait-zoom));
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 340px;
-  height: 340px;
+  top: calc(var(--portrait-y) + (50% - var(--portrait-y)) * var(--portrait-zoom));
+  left: calc(var(--portrait-x) + (23% - var(--portrait-x)) * var(--portrait-zoom));
+  width: var(--diameter);
+  height: var(--diameter);
   transform: translate(-50%, -50%);
   z-index: 3;
   clip-path: circle(50% at 50% 50%);
@@ -70,23 +78,23 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at center, transparent 35%, rgba(2, 4, 10, 0.5) 70%, rgba(2, 4, 10, 0.85) 100%);
+    radial-gradient(circle at center, transparent 35%, rgba(255, 252, 248, .13) 70%, rgba(255, 250, 245, .55) 100%);
   pointer-events: none;
 }
 
 /* ── Portal ring (decorative glow around circle) ─────────── */
 .hero__portal-ring {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: var(--portrait-y);
+  left: var(--portrait-x);
   transform: translate(-50%, -50%);
-  width: 352px;
-  height: 352px;
+  width: calc(var(--portrait-size) + 12px);
+  aspect-ratio: 1;
   border-radius: 50%;
-  border: 1.5px solid rgba(0, 180, 255, 0.4);
+  border: 1.5px solid rgba(var(--accent-rgb), 0.4);
   box-shadow:
-    0 0 30px rgba(0, 180, 255, 0.15),
-    inset 0 0 30px rgba(0, 180, 255, 0.05);
+    0 0 30px rgba(var(--accent-rgb), 0.15),
+    inset 0 0 30px rgba(var(--accent-rgb), 0.05);
   pointer-events: none;
   z-index: 4;
   animation: ringPulse 3s ease-in-out infinite alternate;
@@ -95,91 +103,119 @@
 
 .hero__portal-ring-outer {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: var(--portrait-y);
+  left: var(--portrait-x);
   transform: translate(-50%, -50%);
-  width: 380px;
-  height: 380px;
+  width: calc(var(--portrait-size) + 36px);
+  aspect-ratio: 1;
   border-radius: 50%;
-  border: 0.5px solid rgba(0, 180, 255, 0.12);
+  border: 0.5px solid rgba(var(--accent-rgb), 0.12);
   pointer-events: none;
   z-index: 4;
 }
 
 @keyframes ringPulse {
-  0%   { box-shadow: 0 0 20px rgba(0, 180, 255, 0.10), inset 0 0 20px rgba(0, 180, 255, 0.03); }
-  100% { box-shadow: 0 0 50px rgba(0, 180, 255, 0.25), inset 0 0 30px rgba(0, 180, 255, 0.08); }
+  0%   { box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.10), inset 0 0 20px rgba(var(--accent-rgb), 0.03); }
+  100% { box-shadow: 0 0 50px rgba(var(--accent-rgb), 0.25), inset 0 0 30px rgba(var(--accent-rgb), 0.08); }
 }
 
-/* ── Hero Content Layout ─────────────────────────────────── */
+/* Stagger the highlights along the portrait's outline, leaving the face clear. */
 .hero__content {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ── Flanking Large Text ─────────────────────────────────── */
-.hero__text-left,
-.hero__text-right {
+  --badge-spacing: clamp(20px, 3.3vw, 50px);
   position: absolute;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  will-change: opacity, transform;
+  left: var(--portrait-x);
+  top: var(--portrait-y);
+  translate: -50% -50%;
+  width: min(49%, 760px);
+  height: calc(var(--portrait-size) * 1.03);
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  gap: 8px;
+  place-items: start;
+  pointer-events: none;
+  z-index: 5;
 }
 
-.hero__text-left {
-  right: calc(50% + 220px);
-  top: 32%;
-  transform: translateY(-50%);
-  text-align: right;
+.hero__badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(6px, .7vw, 12px);
+  max-width: 100%;
+  padding: clamp(8px, .9vw, 15px) clamp(9px, 1vw, 17px);
+  border: 1px solid var(--badge-border);
+  border-radius: 12px;
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+  box-shadow: 0 4px 12px rgba(31, 49, 61, .10);
+  rotate: var(--badge-tilt);
+  pointer-events: auto;
+  transition: translate .25s ease, rotate .25s ease, box-shadow .25s ease;
 }
 
-.hero__text-right {
-  left: calc(50% + 220px);
-  top: 68%;
-  transform: translateY(-50%);
-  text-align: left;
+.hero__badge--study {
+  --badge-bg: #deedff; --badge-ink: #22466f; --badge-border: #b4cfed; --badge-tilt: -3deg;
+  margin-top: calc(var(--badge-spacing) * 1.2);
+}
+.hero__badge--lead {
+  --badge-bg: #ffe5c8; --badge-ink: #763913; --badge-border: #eabf94; --badge-tilt: 2deg;
+  justify-self: end;
+  margin: calc(var(--badge-spacing) * -.12) var(--badge-spacing) 0 0;
+}
+.hero__badge--source {
+  --badge-bg: #d8f1e5; --badge-ink: #205341; --badge-border: #a8d6c3; --badge-tilt: 1.7deg;
+  align-self: end;
+  margin: 0 0 calc(var(--badge-spacing) * -.08) calc(var(--badge-spacing) * 1.25);
+}
+.hero__badge--build {
+  --badge-bg: #eee1fb; --badge-ink: #54336c; --badge-border: #d6bce8; --badge-tilt: -2.3deg;
+  place-self: end;
+  margin-bottom: var(--badge-spacing);
 }
 
-.hero__word {
-  font-family: var(--font-serif);
-  font-size: clamp(3rem, 6.5vw, 6rem);
-  font-weight: 400;
-  font-style: italic;
-  color: var(--text-primary);
-  line-height: 1.1;
-  display: block;
+.hero__badge svg {
+  flex: none;
+  width: clamp(17px, 1.5vw, 23px);
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
+.hero__badge strong, .hero__badge small { display: block; }
+.hero__badge strong { font: 700 clamp(.76rem, 1.03vw, 1rem)/1.25 var(--font-heading); }
+.hero__badge small { margin-top: 3px; font: 400 clamp(.65rem, .83vw, .82rem)/1.4 var(--font-sans); }
 
-.hero__word em {
-  font-style: normal;
-  color: var(--accent);
+@media (any-hover: hover) {
+  .hero__badge:hover { translate: 0 -5px; rotate: 0deg; box-shadow: 0 10px 18px rgba(31, 49, 61, .18); }
 }
+.hero__badge:focus-visible { translate: 0 -5px; outline: 2px solid var(--badge-ink); outline-offset: 4px; }
 
-/* ── Hero Name (top overlay) ─────────────────────────────── */
 .hero__name {
   position: absolute;
-  top: clamp(90px, 12vh, 130px);
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
   z-index: 5;
-  will-change: opacity;
+  left: max(6%, calc(50% - 640px));
+  top: 52%;
+  translate: 0 -50%;
+  width: min(39%, 550px);
 }
-
 .hero__name-text {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.5em;
+  font: 750 clamp(2.65rem, 4.7vw, 4.85rem)/1.03 var(--font-heading);
+  letter-spacing: -.05em;
+  color: var(--orange);
   text-transform: uppercase;
-  color: var(--text-primary);
-  text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+.hero__intro-role {
+  font: 600 clamp(.91rem, 1.15vw, 1.2rem)/1.5 var(--font-heading);
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+.hero__intro-quote { max-width: 43ch; margin: 24px 0 28px; font-size: clamp(.96rem, 1.16vw, 1.12rem); line-height: 1.75; }
+.hero__intro-link {
+  justify-content: center;
+  min-width: 180px;
+  transition-property: background-color, color, border-color, box-shadow;
 }
 
 /* ── Hero Info Panel (appears after scroll animation) ─────── */
@@ -188,22 +224,24 @@
   left: calc(50% + 4vw);
   right: auto;
   top: 50%;
-  /* GSAP manages the transform (yPercent + x) — do not set transform here */
+  translate: 0 -50%;
   opacity: 0;
   z-index: 6;
   pointer-events: none;
   will-change: opacity, transform;
-  max-width: 380px;
+  width: min(39%, 480px);
 }
 
 .hero__info-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: clamp(2.5rem, 4.5vw, 4rem);
   font-weight: 700;
   line-height: 1.0;
-  color: var(--text-primary);
+  color: var(--orange);
   margin-bottom: var(--sp-3);
 }
+
+.hero__info-panel:not([inert]) { pointer-events: auto; }
 
 .hero__info-title {
   font-family: var(--font-display);
@@ -213,6 +251,13 @@
   color: var(--accent);
   margin-bottom: var(--sp-6);
   text-transform: uppercase;
+}
+
+.hero__info-bio {
+  max-width: 41ch;
+  margin-bottom: var(--sp-5);
+  font-size: clamp(.93rem, 1.12vw, 1.1rem);
+  line-height: 1.65;
 }
 
 .hero__info-location {
@@ -233,9 +278,9 @@
 
 .hero__info-ctas {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: var(--sp-3);
-  margin-top: var(--sp-8);
+  margin-top: var(--sp-6);
 }
 
 .hero__info-socials {
@@ -260,9 +305,9 @@
 
 .hero__scroll-text {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: .77rem;
   font-weight: 600;
-  letter-spacing: 0.35em;
+  letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--accent);
   text-shadow: 0 0 12px var(--accent-glow);
@@ -282,55 +327,37 @@
   60% { transform: translateY(-6px); }
 }
 
-/* ── Mobile Hero Adjustments ──────────────────────────────── */
-@media (max-width: 768px) {
-  .hero__photo-layer {
-    clip-path: circle(42vw at 50% 50%);
+/* On narrow screens the bubble follows the introduction below the portrait. */
+@media (max-width: 768px), (max-height: 560px) {
+  #hero {
+    --portrait-x: 50%;
+    --portrait-size: clamp(222px, 65vw, 325px);
+    --portrait-y: calc(var(--nav-height) + 32px + var(--portrait-size) * .5);
+    --bubble-width: min(91%, 455px);
+    --bubble-height: calc(var(--portrait-size) * 1.17);
+    height: auto;
+    min-height: 100svh;
+    display: block;
+    padding: calc(var(--portrait-y) + var(--portrait-size) * .64 + 24px) 20px 75px;
   }
-
-  .hero__portal-ring {
-    width: 86vw;
-    height: 86vw;
-  }
-
-  .hero__portal-ring-outer {
-    width: 94vw;
-    height: 94vw;
-  }
-
-  .hero__text-left,
-  .hero__text-right {
-    display: none;
-  }
-
-  .hero__word {
-    font-size: 2rem;
-  }
-
-  .hero__info-panel {
-    right: 0;
-    left: 0;
-    top: auto;
-    bottom: 80px;
-    transform: translateY(0) translateX(0);
-    text-align: center;
-    padding: 0 var(--sp-6);
-    max-width: 100%;
-  }
-
-  .hero__info-ctas {
-    flex-direction: row;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .hero__info-socials {
-    justify-content: center;
-  }
+  .hero__content { --badge-spacing: clamp(12px, 3.5vw, 22px); width: min(calc(100% - 20px), 500px); height: calc(var(--portrait-size) * 1.08); }
+  .hero__badge--lead { margin-right: calc(var(--badge-spacing) * .45); }
+  .hero__badge--source { margin-left: calc(var(--badge-spacing) * .55); }
+  .hero__badge { gap: 5px; padding: 7px 8px; border-radius: 9px; }
+  .hero__badge strong { font-size: .72rem; }
+  .hero__badge small { font-size: .63rem; }
+  .hero__badge svg { width: 15px; }
+  .hero__name { position: relative; inset: auto; translate: none; width: 100%; text-align: center; }
+  .hero__intro-quote { max-width: min(43ch, 92%); margin: 15px auto 22px; }
+  .hero__info-panel { display: none; }
+  .hero__scroll-hint { bottom: 10px; gap: 0; }
 }
 
-@media (max-width: 480px) {
-  .hero__photo-layer {
-    clip-path: circle(45vw at 50% 40%);
-  }
+@media (max-width: 360px) {
+  .hero__badge { gap: 4px; padding: 6px; }
+  .hero__badge--build { margin-bottom: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__badge:hover, .hero__badge:focus-visible { translate: none; rotate: none; }
 }

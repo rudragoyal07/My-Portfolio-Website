@@ -1,167 +1,69 @@
-/**
- * SCROLL ANIMATIONS — animations.js
- *
- * Handles all section scroll-reveal animations using GSAP ScrollTrigger.
- * Applied to elements with the .reveal class.
- */
+/** Play on arrival and rearm only after the entire track has left the viewport. */
+function initCardEntrances() {
+  if (!('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) entry.target.dataset.entrance = 'waiting';
+      else if (entry.intersectionRatio >= .7) entry.target.dataset.entrance = 'open';
+    }
+  }, { threshold: [0, .7] });
+
+  document.querySelectorAll('.card-stack__track').forEach(track => {
+    if (track.childElementCount < 2) return;
+    track.dataset.entrance = 'waiting';
+    observer.observe(track);
+  });
+}
 
 export function initScrollAnimations() {
-  // Bail if GSAP not loaded
-  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-    // Fallback: just show all elements
-    document.querySelectorAll('.reveal').forEach(el => {
-      el.style.opacity = '1';
-      el.style.transform = 'none';
-    });
-    return;
-  }
-
+  initCardEntrances();
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
   gsap.registerPlugin(ScrollTrigger);
 
-  /* ── Generic reveal for .reveal elements ──────────────── */
-  gsap.utils.toArray('.reveal').forEach((el) => {
-    gsap.fromTo(el,
-      { opacity: 0, y: 40 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 95%',
-          toggleActions: 'play none none none',
-        },
-      }
-    );
+  gsap.matchMedia().add({
+    wide: '(min-width: 769px)',
+    compact: '(max-width: 768px)',
+    reduced: '(prefers-reduced-motion: reduce)',
+  }, ({ conditions }) => {
+    if (conditions.reduced) return;
+    const wide = conditions.wide;
+    document.querySelectorAll('#about, #about ~ section').forEach((section, index) => {
+      if (section.querySelector('.card-stack')) return;
+      const stage = section.querySelector(':scope > .container');
+      if (!stage) return;
+      const direction = index % 2 ? 1 : -1;
+      // Leave the middle of each shot still for reading, focus and card selection.
+      const camera = gsap.timeline({
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: .48 },
+      });
+      camera.fromTo(stage, {
+        xPercent: wide ? direction * 3.5 : 0,
+        y: wide ? 64 : 28,
+        scale: wide ? .95 : .985,
+        transformOrigin: '50% 24%',
+      }, { xPercent: 0, y: 0, scale: 1, duration: .26, ease: 'sine.out' }, 0)
+        .to(stage, {
+          xPercent: wide ? -direction * 1.5 : 0,
+          y: wide ? -30 : -12,
+          scale: wide ? .985 : 1,
+          duration: .18,
+          ease: 'sine.in',
+        }, .82);
+    });
+
+    const frame = document.querySelector('.about__image-frame');
+    if (frame) {
+      gsap.fromTo(frame, { clipPath: 'inset(10% 0% 10% 0% round 32px)' }, {
+        clipPath: 'inset(0% 0% 0% 0% round 32px)', ease: 'sine.out',
+        scrollTrigger: { trigger: frame, start: 'top 96%', end: 'top 48%', scrub: .4 },
+      });
+      gsap.fromTo(frame.querySelector('img'), { scale: 1.17, yPercent: -3 }, {
+        scale: 1.09, yPercent: 3, ease: 'none',
+        scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: .5 },
+      });
+    }
   });
-
-  /* ── Section headers stagger ──────────────────────────── */
-  document.querySelectorAll('.section__header').forEach((header) => {
-    const children = header.children;
-    gsap.fromTo(children,
-      { opacity: 0, y: 30 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        stagger: 0.12,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: header,
-          start: 'top 95%',
-          toggleActions: 'play none none none',
-        },
-      }
-    );
-  });
-
-  /* ── Achievement cards stagger ────────────────────────── */
-  document.querySelectorAll('.achievements__grid').forEach((grid) => {
-    const cards = grid.querySelectorAll('.achievement-card');
-    gsap.fromTo(cards,
-      { opacity: 0, y: 50, scale: 0.96 },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.65,
-        stagger: 0.1,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: grid,
-          start: 'top 95%',
-        },
-      }
-    );
-  });
-
-  /* ── Skill categories stagger ─────────────────────────── */
-  document.querySelectorAll('#skills-grid').forEach((grid) => {
-    const cards = grid.querySelectorAll('.skill-category');
-    gsap.fromTo(cards,
-      { opacity: 0, y: 40 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: grid,
-          start: 'top 95%',
-        },
-      }
-    );
-  });
-
-  /* ── Education carousel ─────────────────────────────── */
-  const eduCarousel = document.querySelector('.education__carousel-wrapper');
-  if (eduCarousel) {
-    gsap.fromTo(eduCarousel,
-      { opacity: 0, y: 50 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: eduCarousel,
-          start: 'top 95%',
-        },
-      }
-    );
-  }
-
-  /* ── About section ────────────────────────────────────── */
-  const aboutVisual  = document.querySelector('.about__visual');
-  const aboutContent = document.querySelector('.about__content');
-
-  if (aboutVisual && aboutContent) {
-    gsap.fromTo(aboutVisual,
-      { opacity: 0, x: -50 },
-      {
-        opacity: 1, x: 0,
-        duration: 0.9,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: '#about', start: 'top 95%' },
-      }
-    );
-    gsap.fromTo(aboutContent,
-      { opacity: 0, x: 50 },
-      {
-        opacity: 1, x: 0,
-        duration: 0.9,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: '#about', start: 'top 95%' },
-      }
-    );
-  }
-
-  /* ── Contact section ──────────────────────────────────── */
-  const contactInfo = document.querySelector('.contact__info');
-  const contactForm = document.querySelector('.contact__form-wrap');
-
-  if (contactInfo && contactForm) {
-    gsap.fromTo(contactInfo,
-      { opacity: 0, x: -40 },
-      {
-        opacity: 1, x: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: '#contact', start: 'top 95%' },
-      }
-    );
-    gsap.fromTo(contactForm,
-      { opacity: 0, x: 40 },
-      {
-        opacity: 1, x: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: '#contact', start: 'top 95%' },
-      }
-    );
-  }
 }
 
 /* ── Counter animation for stat numbers ──────────────────── */

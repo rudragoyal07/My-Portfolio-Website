@@ -1,6 +1,6 @@
 # Rudra Goyal — Personal Portfolio
 
-Welcome to the source code for my personal portfolio! This is a modern, highly interactive, and cinematic website built to showcase my projects, skills, and background as a Software Developer & Machine Learning Enthusiast at IIT Roorkee.
+Welcome to the source code for my personal portfolio! This is a modern, highly interactive, and cinematic website built to showcase my projects, skills, and background as a Software Developer, ML and Entrepreneurship Enthusiast at IIT Roorkee.
 
  ---
 
