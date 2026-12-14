@@ -2,6 +2,38 @@
   "version": "1.0",
   "projects": [
     {
+      "id": "e-summit-27",
+      "title": "E-Summit ’27 Frontend",
+      "category": "Event website",
+      "shortDescription": "A moonlit citadel opens IIT Roorkee’s entrepreneurship summit website, where visitors can find events, workshops and passes.",
+      "description": "I built the opening sequence for E-Summit ’27, timing the traveler’s arrival on the cliff to the summit title reveal. I also built a searchable event grid and a swipeable workshop carousel so visitors can explore the programme.",
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion"
+      ],
+      "timeline": "Dec 2026",
+      "status": "in-progress",
+      "featured": true,
+      "links": {
+        "github": "https://github.com/rudragoyal07/Summit_Frontend/tree/design/summit-rudra-goyal",
+        "live": "https://esummit27-preview.netlify.app/"
+      },
+      "media": {
+        "thumbnail": "./images/projects/e-summit-27.webp",
+        "alt": "E-Summit ’27 homepage with the summit title and countdown above a moonlit citadel, and a traveler on a cliff."
+      },
+      "features": [
+        "Replay the citadel sequence from the homepage.",
+        "Search the event programme and follow registration links.",
+        "Swipe through the workshop lineup."
+      ],
+      "challenges": [],
+      "futureImprovements": []
+    },
+    {
       "id": "resourcex",
       "title": "ResourceX AI",
       "category": "Emergency logistics",
